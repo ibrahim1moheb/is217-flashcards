@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>IS217 Lectures 1, 5, 6 &amp; 8 — Flashcards by Page &amp; Title</title>
-  <meta name="description" content="Simple, styled interactive flashcards for IS217 Lectures 1, 5, 6, and 8 organized by PDF page number and exact section titles, with dark mode and mobile-friendly controls." />
+  <title>IS217 Lectures 1–6 &amp; 8 — Flashcards by Page &amp; Title</title>
+  <meta name="description" content="Simple, mobile-friendly interactive flashcards for IS217 Lectures 1–6 and 8 organized by PDF page number and exact section titles, with dark mode and fast-study controls." />
   <style>
     :root {
       color-scheme: light;
@@ -22,6 +22,12 @@
       --secondary-ink: #1e2d4a;
       --l1: #0f8e8a;
       --l1-soft: #e4f5f4;
+      --l2: #5b4ec4;
+      --l2-soft: #eeecfc;
+      --l3: #b8730a;
+      --l3-soft: #fdf4e1;
+      --l4: #cc3b4e;
+      --l4-soft: #fcebef;
       --l5: #1f8a5b;
       --l5-soft: #e6f5ee;
       --l6: #2563eb;
@@ -52,6 +58,12 @@
       --secondary-ink: #dce3ef;
       --l1: #3dd6d0;
       --l1-soft: rgba(61, 214, 208, 0.16);
+      --l2: #9b90f7;
+      --l2-soft: rgba(155, 144, 247, 0.16);
+      --l3: #f2b84b;
+      --l3-soft: rgba(242, 184, 75, 0.16);
+      --l4: #f27c8c;
+      --l4-soft: rgba(242, 124, 140, 0.16);
       --l5: #3fb97e;
       --l5-soft: rgba(63, 185, 126, 0.16);
       --l6: #60a5fa;
@@ -287,6 +299,24 @@
     .chip.lec-1.is-active {
       background: var(--l1);
       border-color: var(--l1);
+      color: #ffffff;
+    }
+
+    .chip.lec-2.is-active {
+      background: var(--l2);
+      border-color: var(--l2);
+      color: #ffffff;
+    }
+
+    .chip.lec-3.is-active {
+      background: var(--l3);
+      border-color: var(--l3);
+      color: #ffffff;
+    }
+
+    .chip.lec-4.is-active {
+      background: var(--l4);
+      border-color: var(--l4);
       color: #ffffff;
     }
 
@@ -819,11 +849,11 @@
     <header class="site-header">
       <div>
         <p class="kicker">IS217 · Foundations of Information Systems</p>
-        <h1>Lectures 1, 5, 6 &amp; 8 — Flashcards by Page &amp; Title</h1>
+        <h1>Lectures 1–6 &amp; 8 — Flashcards by Page &amp; Title</h1>
       </div>
       <div class="header-right">
         <div class="score-text">
-          <strong id="masteredCount">0</strong> / <span id="totalCount">67</span> mastered
+          <strong id="masteredCount">0</strong> / <span id="totalCount">94</span> mastered
           <span class="pct" id="percentText">(0%)</span>
         </div>
         <button type="button" id="themeBtn" class="btn btn-secondary" aria-label="Toggle dark mode">
@@ -841,11 +871,14 @@
       <!-- Always-visible compact row (horizontal swipeable lecture chips + mobile Filter button) -->
       <div class="toolbar-row toolbar-top-mobile">
         <div class="chip-group lec-scroll" aria-label="Filter by lecture">
-          <button type="button" data-lec="all" class="chip lec-filter">All (67)</button>
-          <button type="button" data-lec="1" class="chip lec-1 lec-filter">Lecture 1 (12)</button>
-          <button type="button" data-lec="5" class="chip lec-5 lec-filter">Lecture 5 (19)</button>
-          <button type="button" data-lec="6" class="chip lec-6 lec-filter">Lecture 6 (17)</button>
-          <button type="button" data-lec="8" class="chip lec-8 lec-filter">Lecture 8 (19)</button>
+          <button type="button" data-lec="all" class="chip lec-filter">All (94)</button>
+          <button type="button" data-lec="1" class="chip lec-1 lec-filter">L1 (12)</button>
+          <button type="button" data-lec="2" class="chip lec-2 lec-filter">L2 (9)</button>
+          <button type="button" data-lec="3" class="chip lec-3 lec-filter">L3 (9)</button>
+          <button type="button" data-lec="4" class="chip lec-4 lec-filter">L4 (9)</button>
+          <button type="button" data-lec="5" class="chip lec-5 lec-filter">L5 (19)</button>
+          <button type="button" data-lec="6" class="chip lec-6 lec-filter">L6 (17)</button>
+          <button type="button" data-lec="8" class="chip lec-8 lec-filter">L8 (19)</button>
         </div>
 
         <button type="button" id="mobileFilterBtn" class="btn mobile-filter-toggle" aria-expanded="false" aria-controls="toolbarCollapsible">
@@ -857,7 +890,7 @@
       <!-- Collapsible on mobile, always visible on desktop -->
       <div class="toolbar-collapsible" id="toolbarCollapsible">
         <div class="toolbar-row">
-          <input id="searchInput" class="search-input" type="search" placeholder="Search (DIKW, IT vs IS, NPV, ERP, CIA)..." aria-label="Search flashcards" />
+          <input id="searchInput" class="search-input" type="search" placeholder="Search (DIKW, TPS, GIGO, Porter, NPV, ERP, CIA)..." aria-label="Search flashcards" />
 
           <div class="chip-group" style="flex-wrap:wrap">
             <button type="button" id="focusModeBtn" class="btn btn-outline-primary">⚡ Focus mode</button>
@@ -887,7 +920,7 @@
 
     <footer class="site-footer">
       <span>Shortcuts: <code>F</code> focus · <code>Space</code> flip · <code>←/→</code> move · <code>G</code> got it · <code>R</code> reveal all · <code>D</code> dark mode · <code>/</code> search</span>
-      <span>Organized by PDF pages 2–4 (L1), 14–17 (L5), 20–23 (L6) &amp; 28–31 (L8) · Progress auto-saved.</span>
+      <span>Organized by PDF pages: L1 (2–4), L2 (5–6), L3 (8–10), L4 (11–13), L5 (14–17), L6 (20–23), L8 (28–31) · Auto-saved.</span>
     </footer>
   </div>
 
@@ -900,6 +933,9 @@
 
     const LEC_COLORS = {
       1: { color: 'var(--l1)', soft: 'var(--l1-soft)', range: 'All L1 (2–4)' },
+      2: { color: 'var(--l2)', soft: 'var(--l2-soft)', range: 'All L2 (5–6)' },
+      3: { color: 'var(--l3)', soft: 'var(--l3-soft)', range: 'All L3 (8–10)' },
+      4: { color: 'var(--l4)', soft: 'var(--l4-soft)', range: 'All L4 (11–13)' },
       5: { color: 'var(--l5)', soft: 'var(--l5-soft)', range: 'All L5 (14–17)' },
       6: { color: 'var(--l6)', soft: 'var(--l6-soft)', range: 'All L6 (20–23)' },
       8: { color: 'var(--l8)', soft: 'var(--l8-soft)', range: 'All L8 (28–31)' }
@@ -1023,6 +1059,323 @@
                 id: 67,
                 q: "What are the 5 key takeaways of Lecture 1?",
                 a: "1) System = input, process, output + feedback inside a boundary · 2) Information = data with context; DIKW adds knowledge &amp; wisdom · 3) IS = IT + data, people &amp; procedures (buy IT, build IS) · 4) 5 components get harder to change from hardware to people · 5) Automation decides where to draw the boundary between computer and human sides."
+              }
+            ]
+          }
+        ]
+      },
+
+      /* ================= LECTURE 2 (Pages 5–6) ================= */
+      {
+        lecture: 2,
+        page: 5,
+        pageTitle: "Organisational Change, Levels & System Types",
+        sections: [
+          {
+            title: "How IS change organisations",
+            cards: [
+              {
+                id: 68,
+                q: "List 5 ways IS change organisations, and compare functional vs. divisional structure risks.",
+                a: "<strong>5 changes:</strong> flatter structures, faster decisions, redesigned processes, new ways of working, and data-driven culture.<br>Organisations have <strong>structure, processes, and culture/people</strong>. <strong>Functional</strong> structures risk isolated departmental systems; <strong>divisional</strong> ones risk duplicated systems. Integrated systems like ERP break down silos."
+              }
+            ]
+          },
+          {
+            title: "Four management levels: decisions and information",
+            cards: [
+              {
+                id: 69,
+                q: "Compare the 4 management levels (time horizon, decision type & info needed).",
+                a: "<strong>Transactional (Staff):</strong> minutes · programmed rules · individual records.<br><strong>Operational (Supervisors):</strong> days–weeks · structured · detailed, internal, current.<br><strong>Tactical (Middle managers):</strong> months · semi-structured · summaries, comparisons, exceptions.<br><strong>Strategic (Senior managers):</strong> years · unstructured · summarised, external, forecasts.<br><em>Upward:</em> less detail, more summary, fewer users, less structured. <em>Downward:</em> higher data volume."
+              }
+            ]
+          },
+          {
+            title: "The four system types",
+            cards: [
+              {
+                id: 70,
+                q: "How do data flow upward through TPS, MIS, DSS, and EIS — and why does TPS matter most?",
+                a: "<code>TPS → Database → MIS → DSS → EIS</code>.<br>Every dashboard is only as good as the transactions at the bottom: <strong>poor TPS data corrupts every decision above it</strong>."
+              },
+              {
+                id: 71,
+                q: "Exam tip: compare TPS, MIS, DSS, and EIS across Users, Inputs, Processing, and Outputs.",
+                a: "<strong>TPS:</strong> Staff | Transactions | Record, update | Receipts, lists.<br><strong>MIS:</strong> Middle managers | TPS data | Summarise, report | Regular reports.<br><strong>DSS:</strong> Analysts, managers | Data &amp; models | Model, simulate | Scenarios, answers.<br><strong>EIS:</strong> Senior managers | Summaries, external data | Aggregate, visualise | Dashboards, KPIs."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        lecture: 2,
+        page: 6,
+        pageTitle: "TPS/MIS/DSS/EIS Details, IS Professionals & Careers",
+        sections: [
+          {
+            title: "TPS: batch vs. online",
+            cards: [
+              {
+                id: 72,
+                q: "Batch processing vs. OLTP — how do they differ?",
+                a: "<strong>Batch:</strong> transactions collected and processed together (e.g., monthly payroll). Efficient, but data is not current.<br><strong>OLTP (Online):</strong> each transaction processed immediately (e.g., ATM withdrawal). Always current, needs high availability."
+              }
+            ]
+          },
+          {
+            title: "MIS report types",
+            cards: [
+              {
+                id: 73,
+                q: "Name and define the 4 types of MIS reports.",
+                a: "<strong>Scheduled:</strong> periodic (e.g., weekly sales by branch) · <strong>Exception:</strong> flags anomalies (e.g., stock below minimum) · <strong>On-demand:</strong> requested anytime (e.g., today's orders so far) · <strong>Drill-down:</strong> summary first, then detailed breakdown."
+              }
+            ]
+          },
+          {
+            title: "DSS and EIS",
+            cards: [
+              {
+                id: 74,
+                q: "How do DSS and EIS differ in purpose and features?",
+                a: "<strong>DSS:</strong> interactive, supports <em>what-if</em> and <em>goal-seeking</em> (supports, does not replace, judgement; e.g., if fuel rises 20%, what happens to route costs?).<br><strong>EIS:</strong> dashboards, KPIs, trends &amp; external data; drill down only when needed."
+              }
+            ]
+          },
+          {
+            title: "IS professionals and careers",
+            cards: [
+              {
+                id: 75,
+                q: "List the 6 skills of IS professionals and compare CIO vs. CTO (plus CISO & CDO).",
+                a: "<strong>6 skills:</strong> technical skill, business understanding, communication, problem solving, ethics, continuous learning.<br><strong>CIO:</strong> internal systems &amp; business alignment (banks, hospitals, govt). <strong>CTO:</strong> tech in products sold (software/tech firms). Also <strong>CISO</strong> (security) and <strong>CDO</strong> (data)."
+              },
+              {
+                id: 76,
+                q: "What are the career steps, key employer skills, Egypt job market & 3 core ethics?",
+                a: "<strong>Path:</strong> Graduate → Systems/business analyst (2–4y) → Senior/team lead (5–8y) → IT project/IS mgr (8–12y) → Head of IS / CIO.<br><strong>Skills:</strong> T-shaped profile, SQL, Power BI, CBAP, PMP/Scrum, AWS/Azure/SAP/Odoo/Security+. <strong>Egypt:</strong> banks/fintech, outsourcing (Gulf/EU/US), govt &amp; telecom.<br><strong>Ethics:</strong> confidentiality (access is not permission to look), honesty (report defects), raise concerns when harm is possible."
+              }
+            ]
+          }
+        ]
+      },
+
+      /* ================= LECTURE 3 (Pages 8–10) ================= */
+      {
+        lecture: 3,
+        page: 8,
+        pageTitle: "Information as a Resource & Value of Information",
+        sections: [
+          {
+            title: "Information as a resource",
+            cards: [
+              {
+                id: 77,
+                q: "What are the 6 costs of information?",
+                a: "1) <strong>Acquisition</strong> (data, surveys, sensors, entry) · 2) <strong>Processing</strong> (software, computing, people) · 3) <strong>Storage</strong> (databases, backups, archives) · 4) <strong>Distribution</strong> (networks, reports, training) · 5) <strong>Protection</strong> (security, audits, compliance) · 6) <strong>Disposal</strong> (secure deletion)."
+              },
+              {
+                id: 78,
+                q: "List the 5 stages of the information lifecycle in order.",
+                a: "<strong>Create</strong> (captured from transactions/sensors/forms) → <strong>Store</strong> (databases &amp; files) → <strong>Use</strong> (reports &amp; decisions) → <strong>Share</strong> (people &amp; systems) → <strong>Archive or destroy</strong> (retain as required, then securely delete)."
+              }
+            ]
+          },
+          {
+            title: "Value of information",
+            cards: [
+              {
+                id: 79,
+                q: "Give the Value of Information & Net Benefit formulas — with a worked example.",
+                a: "<code>Value = outcome with info − outcome without it</code><br><code>Net benefit = value − cost</code> (if gain &lt; cost, do not acquire).<br><strong>Example:</strong> <code>130,000 − 100,000 = 30,000 EGP</code>. At cost <code>20,000</code> → net <strong>+10,000</strong> (worth buying). At cost <code>35,000</code> → net <strong>−5,000</strong> (destroys value)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        lecture: 3,
+        page: 9,
+        pageTitle: "Quality Dimensions, Failures & Improvement Cycle",
+        sections: [
+          {
+            title: "Quality dimensions",
+            cards: [
+              {
+                id: 80,
+                q: "Define the 6 core data quality dimensions (plus extra traits mentioned).",
+                a: "<strong>Accuracy</strong> (matches reality) · <strong>Completeness</strong> (nothing important missing) · <strong>Timeliness</strong> (available &amp; current when needed) · <strong>Consistency</strong> (same fact agrees across systems) · <strong>Relevance</strong> (useful for the decision) · <strong>Accessibility</strong> (easy for authorised users).<br>Extras: validity, uniqueness, reliability, verifiability; valuable info is also economical, verifiable, secure &amp; simple."
+              }
+            ]
+          },
+          {
+            title: "Why quality fails and what it costs",
+            cards: [
+              {
+                id: 81,
+                q: "List the causes & consequences of poor data quality, Gartner's estimate, and GIGO.",
+                a: "<strong>Causes:</strong> manual entry, no validation, duplicate systems, no ownership, outdated records, integration errors.<br><strong>Consequences:</strong> wrong decisions, wasted work, lost trust, compliance risk (~<strong>$12.9M/year</strong> per org, Gartner).<br><strong>GIGO:</strong> <em>Garbage in, garbage out</em> — automated &amp; AI systems repeat errors at scale. Always <strong>fix quality at the source</strong>."
+              }
+            ]
+          },
+          {
+            title: "Managing data quality",
+            cards: [
+              {
+                id: 82,
+                q: "What are the 5 stages of the Data Quality Improvement Cycle?",
+                a: "<strong>1. Define</strong> (what matters &amp; rules) → <strong>2. Measure</strong> (profile missing, wrong, duplicate) → <strong>3. Analyse</strong> (find root causes) → <strong>4. Improve</strong> (fix processes &amp; clean data) → <strong>5. Control</strong> (monitor continuously)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        lecture: 3,
+        page: 10,
+        pageTitle: "Practical Techniques, Data Roles & Timeliness",
+        sections: [
+          {
+            title: "Practical techniques",
+            cards: [
+              {
+                id: 83,
+                q: "List 6 practical data quality techniques and define Master Data Management (MDM).",
+                a: "<strong>Techniques:</strong> validation rules, drop-down/standard values, automated capture (barcodes/scanners), deduplication, single source of truth per fact, regular audits against reality.<br><strong>MDM:</strong> core shared data (customers, products, suppliers, locations) kept as <strong>one authoritative, consistent version</strong> across systems; changes are made once."
+              }
+            ]
+          },
+          {
+            title: "Who is responsible for data?",
+            cards: [
+              {
+                id: 84,
+                q: "Compare the 4 data governance roles and list the 5 quality metrics.",
+                a: "<strong>Data owner:</strong> business manager accountable for dataset &amp; use · <strong>Data steward:</strong> defines rules &amp; monitors quality daily · <strong>Data custodian:</strong> IT staff who store, back up &amp; secure · <strong>Data users:</strong> enter/use correctly &amp; report problems.<br><strong>Metrics:</strong> completeness rate, duplicate rate, error rate, timeliness lag, consistency rate."
+              }
+            ]
+          },
+          {
+            title: "Information over time",
+            cards: [
+              {
+                id: 85,
+                q: "Give the information timeliness spectrum, plus Scarcity vs. Overload.",
+                a: "<strong>Seconds</strong> (stock prices) → <strong>Minutes</strong> (traffic/routes) → <strong>Hours–days</strong> (warehouse stock) → <strong>Months</strong> (monthly sales) → <strong>Years</strong> (census). Real-time costs far more.<br><strong>Scarcity</strong> = guesses &amp; late risk detection; <strong>Overload</strong> = signal buried in noise. Own customer data is unique &amp; hard to copy → competitive asset."
+              }
+            ]
+          }
+        ]
+      },
+
+      /* ================= LECTURE 4 (Pages 11–13) ================= */
+      {
+        lecture: 4,
+        page: 11,
+        pageTitle: "Four Strategies, Walmart & Porter's Five Forces",
+        sections: [
+          {
+            title: "Competitive advantage and four strategies",
+            cards: [
+              {
+                id: 86,
+                q: "Define competitive advantage and list the 4 competitive strategies.",
+                a: "Performing better than rivals (higher profit, faster growth, better service) in a way <strong>competitors find hard to copy</strong>.<br><strong>4 strategies:</strong> 1) <strong>Low-cost leadership</strong> · 2) <strong>Product differentiation</strong> · 3) <strong>Focus on a market niche</strong> · 4) <strong>Customer and supplier intimacy</strong>."
+              }
+            ]
+          },
+          {
+            title: "Classic case: Walmart continuous replenishment",
+            cards: [
+              {
+                id: 87,
+                q: "Walmart continuous replenishment: how did it work, what strategy, and key lesson?",
+                a: "Point-of-sale (POS) systems were linked directly to suppliers: every sale transmitted → supplier restocks automatically.<br>Result: less inventory &amp; lower costs for decades (<strong>low-cost leadership</strong>).<br><strong>Lesson:</strong> the advantage came from the <strong>process and data</strong>, not just the technology."
+              }
+            ]
+          },
+          {
+            title: "Porter’s five competitive forces",
+            cards: [
+              {
+                id: 88,
+                q: "List Porter's 5 competitive forces and explain how IS changes each one.",
+                a: "1) <strong>Rivalry among competitors:</strong> lower costs, faster service · 2) <strong>Threat of new entrants:</strong> raise entry barriers via linked systems · 3) <strong>Threat of substitutes:</strong> add unique digital services · 4) <strong>Bargaining power of customers:</strong> increase switching costs (history/integration) · 5) <strong>Bargaining power of suppliers:</strong> compare &amp; coordinate suppliers online."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        lecture: 4,
+        page: 12,
+        pageTitle: "Value Chain, Value Networks & IS Strategy",
+        sections: [
+          {
+            title: "The value chain",
+            cards: [
+              {
+                id: 89,
+                q: "List the 5 Primary activities and 4 Support activities in Porter's Value Chain.",
+                a: "<strong>Primary:</strong> Inbound logistics → Operations → Outbound logistics → Marketing &amp; sales → Service.<br><strong>Support:</strong> Firm infrastructure (mgmt, finance, legal), Human resources, Technology development (R&amp;D, IT), and Procurement (buying inputs/services)."
+              }
+            ]
+          },
+          {
+            title: "Beyond the firm: value networks, platforms, lock-in",
+            cards: [
+              {
+                id: 90,
+                q: "Explain Value networks, Platforms & network effects, and fair Switching costs / lock-in.",
+                a: "<strong>Value network (web):</strong> independent firms coordinate value chains via IS (lower inventory, faster response; needs standards, trust &amp; security).<br><strong>Platforms &amp; network effects:</strong> value grows as more users join → <em>winner-takes-most</em> markets (ride-hailing, food delivery, payment apps).<br><strong>Switching costs &amp; lock-in:</strong> effort/cost to switch rivals; used fairly by delivering real value, <em>not</em> trapping customer data."
+              }
+            ]
+          },
+          {
+            title: "IS strategy and sustaining advantage",
+            cards: [
+              {
+                id: 91,
+                q: "What are the 5 steps of IS strategy, dual alignment risks, and what makes advantage last?",
+                a: "<strong>Steps:</strong> Understand → Assess → Identify → Prioritise → Roadmap (owned by business leaders, reviewed yearly).<br><strong>Alignment:</strong> <em>IS follows business</em> (risk: seen only as a cost) vs. <em>IS shapes business</em> (risk: tech without a business case).<br><strong>Sustainability:</strong> competitors can buy the same software, so lasting advantage comes from <strong>unique data, processes, people, and culture</strong>."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        lecture: 4,
+        page: 13,
+        pageTitle: "Disruption, Globalization & Egypt",
+        sections: [
+          {
+            title: "Disruption: Netflix vs. Blockbuster",
+            cards: [
+              {
+                id: 92,
+                q: "Netflix vs. Blockbuster: what happened and what is the core lesson?",
+                a: "Netflix moved from DVDs by mail to streaming and used viewing data to recommend and produce content. Blockbuster treated IS only as store support and filed for bankruptcy in <strong>2010</strong>.<br><strong>Lesson:</strong> IS can <strong>change the rules of an industry</strong>, not just make existing work faster."
+              }
+            ]
+          },
+          {
+            title: "Globalization",
+            cards: [
+              {
+                id: 93,
+                q: "Compare the 4 global business strategies (with IS setups) and list 6 global IS challenges.",
+                a: "<strong>Domestic exporter:</strong> HQ home, sells abroad → <em>centralised at home</em> · <strong>Multinational:</strong> independent local units → <em>decentralised</em> · <strong>Franchiser:</strong> central product, local ops → <em>duplicated per location</em> · <strong>Transnational:</strong> one global org → <em>networked, shared global systems</em>.<br><strong>6 challenges:</strong> language/culture, currencies/taxes, regulation (data protection/localisation), infrastructure, time zones, standards."
+              }
+            ]
+          },
+          {
+            title: "Offshoring, outsourcing & Egypt",
+            cards: [
+              {
+                id: 94,
+                q: "Offshoring/outsourcing benefits vs. risks, and Egypt's role in the global digital economy?",
+                a: "<strong>Benefits:</strong> lower labour costs, access to skills/capacity, round-the-clock work. <strong>Risks:</strong> hidden coordination &amp; QC costs, loss of internal knowledge, cross-border data protection.<br><strong>Egypt:</strong> IT outsourcing for Gulf, Europe &amp; US; Arabic/English/French advantage; <strong>ITIDA</strong> promotes IT exports; <strong>Law 151/2020</strong> &amp; client laws like <strong>GDPR</strong> shape cross-border data."
               }
             ]
           }
