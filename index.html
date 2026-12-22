@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IS217 Lectures 5 &amp; 6 — Flashcards by Page &amp; Title</title>
+  <meta name="description" content="Simple, styled interactive flashcards for IS217 Lectures 5 and 6 organized by PDF page number and exact section titles, with dark mode and fast-study controls." />
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f7fb;
+      --bg-bar: rgba(246, 247, 251, 0.94);
+      --card: #ffffff;
+      --card-hover: #fbfcff;
+      --ink: #172033;
+      --muted: #5b667d;
+      --border: #dde2ec;
+      --border-strong: #c6cede;
+      --primary: #1f6feb;
+      --primary-ink: #ffffff;
+      --secondary: #ebf0f9;
+      --secondary-ink: #1e2d4a;
+      --l5: #1f8a5b;
+      --l5-soft: #e6f5ee;
+      --l6: #2563eb;
+      --l6-soft: #e8f0fe;
+      --accent: #7c3aed;
+      --success: #168049;
+      --code-bg: #eef2f8;
+      --code-ink: #1d4ed8;
+      --shadow: 0 2px 10px rgba(23, 32, 51, 0.05);
+      --shadow-lg: 0 12px 30px rgba(23, 32, 51, 0.09);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0d1117;
+      --bg-bar: rgba(13, 17, 23, 0.94);
+      --card: #161b22;
+      --card-hover: #1c222b;
+      --ink: #eef2f8;
+      --muted: #98a2b5;
+      --border: #2c3440;
+      --border-strong: #3d4757;
+      --primary: #58a6ff;
+      --primary-ink: #0b1220;
+      --secondary: #212834;
+      --secondary-ink: #dce3ef;
+      --l5: #3fb97e;
+      --l5-soft: rgba(63, 185, 126, 0.16);
+      --l6: #60a5fa;
+      --l6-soft: rgba(96, 165, 250, 0.16);
+      --accent: #a78bfa;
+      --success: #3fb950;
+      --code-bg: #222936;
+      --code-ink: #79c0ff;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+      --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.42);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      padding: 0.08rem 0.36rem;
+      border-radius: 5px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 1rem 3rem;
+    }
+
+    /* Header */
+    .site-header {
+      padding: 1.4rem 0 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(1.35rem, 3vw, 1.8rem);
+      font-weight: 800;
+      margin: 0.15rem 0 0;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .score-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .score-text strong {
+      color: var(--success);
+    }
+
+    .score-text span.pct {
+      color: var(--ink);
+      font-weight: 700;
+      margin-left: 0.2rem;
+    }
+
+    /* Buttons & Inputs */
+    button, input {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.42rem 0.74rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      transition: background 140ms ease, border-color 140ms ease, opacity 140ms ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background: var(--card-hover);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-ink);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary);
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--secondary-ink);
+      border-color: var(--border);
+    }
+
+    .btn-outline-primary {
+      color: var(--primary);
+      border-color: var(--primary);
+      background: var(--card);
+    }
+
+    .btn-success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-outline-success {
+      background: var(--card);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .btn-muted {
+      color: var(--muted);
+      background: transparent;
+    }
+
+    .btn-muted:hover:not(:disabled) {
+      color: var(--ink);
+    }
+
+    .chip {
+      padding: 0.28rem 0.62rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      transition: all 140ms ease;
+    }
+
+    .chip:hover {
+      border-color: var(--border-strong);
+    }
+
+    .chip.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-ink);
+    }
+
+    .chip.is-status-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .chip.lec-5.is-active {
+      background: var(--l5);
+      border-color: var(--l5);
+      color: #ffffff;
+    }
+
+    .chip.lec-6.is-active {
+      background: var(--l6);
+      border-color: var(--l6);
+      color: #ffffff;
+    }
+
+    /* Sticky Controls Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg-bar);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 0;
+      margin-bottom: 1.5rem;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 99px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--success);
+      border-radius: 99px;
+      transition: width 260ms ease;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.32rem;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 180px;
+      max-width: 280px;
+      padding: 0.42rem 0.72rem;
+      font-size: 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      outline: none;
+      transition: border-color 140ms ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    /* Page Sections */
+    .pages-list {
+      display: grid;
+      gap: 2.2rem;
+    }
+
+    .page-section {
+      display: grid;
+      gap: 1.05rem;
+    }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--sec-color, var(--primary));
+    }
+
+    .page-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      min-width: 0;
+    }
+
+    .page-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: var(--sec-color, var(--primary));
+      color: #ffffff;
+    }
+
+    .lec-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.14rem 0.48rem;
+      border-radius: 99px;
+      background: var(--sec-soft, var(--secondary));
+      color: var(--sec-color, var(--primary));
+    }
+
+    .page-header h2 {
+      font-size: 1.14rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .page-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .subsection {
+      display: grid;
+      gap: 0.58rem;
+    }
+
+    .subsection h3 {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .sub-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sec-color, var(--accent));
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .flashcard {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
+    }
+
+    .flashcard:hover {
+      background: var(--card-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .flashcard.is-mastered {
+      border-color: var(--success);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .card-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .master-btn {
+      font-size: 0.71rem;
+      font-weight: 600;
+      padding: 0.16rem 0.54rem;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      transition: all 140ms ease;
+    }
+
+    .master-btn:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .master-btn.is-on {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .card-q {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.42;
+      color: var(--ink);
+    }
+
+    .card-a {
+      display: none;
+      padding-top: 0.62rem;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 0.83rem;
+      line-height: 1.62;
+      color: var(--ink);
+    }
+
+    .flashcard.is-open .card-a {
+      display: block;
+    }
+
+    .card-hint {
+      margin-top: auto;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .flashcard .hint-hide { display: none; }
+    .flashcard.is-open .hint-show { display: none; }
+    .flashcard.is-open .hint-hide { display: inline; }
+
+    /* Focus Mode */
+    .focus-wrap {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .focus-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .focus-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: clamp(1.25rem, 3.5vw, 2.2rem);
+      min-height: 255px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: var(--shadow-lg);
+      transition: border-color 160ms ease, background 160ms ease;
+    }
+
+    .focus-card.is-mastered {
+      border-color: var(--success);
+    }
+
+    .focus-q {
+      font-size: clamp(1.1rem, 2.4vw, 1.38rem);
+      font-weight: 800;
+      margin: 0;
+      line-height: 1.38;
+    }
+
+    .focus-a {
+      display: none;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--border-strong);
+      font-size: clamp(0.9rem, 1.6vw, 1rem);
+      line-height: 1.68;
+    }
+
+    .focus-card.is-open .focus-a {
+      display: block;
+    }
+
+    .focus-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .focus-actions .btn {
+      padding: 0.56rem 1.05rem;
+      font-size: 0.85rem;
+      border-radius: 10px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2.2rem 1rem;
+      text-align: center;
+      display: grid;
+      gap: 0.65rem;
+      justify-items: center;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    @media (max-width: 680px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .search-input {
+        max-width: none;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <div>
+        <p class="kicker">IS217 · Foundations of Information Systems</p>
+        <h1>Lectures 5 &amp; 6 — Flashcards by Page &amp; Title</h1>
+      </div>
+      <div class="header-right">
+        <div class="score-text">
+          <strong id="masteredCount">0</strong> / <span id="totalCount">36</span> mastered
+          <span class="pct" id="percentText">(0%)</span>
+        </div>
+        <button type="button" id="themeBtn" class="btn btn-secondary" aria-label="Toggle dark mode">
+          🌙 Dark
+        </button>
+      </div>
+    </header>
+
+    <!-- Sticky Easy Controls -->
+    <div class="toolbar">
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+
+      <!-- Row 1: Lecture selector + Search + Quick Actions -->
+      <div class="toolbar-row">
+        <div class="chip-group" aria-label="Filter by lecture">
+          <button type="button" data-lec="all" class="chip lec-filter">All (36)</button>
+          <button type="button" data-lec="5" class="chip lec-5 lec-filter">Lecture 5 (19)</button>
+          <button type="button" data-lec="6" class="chip lec-6 lec-filter">Lecture 6 (17)</button>
+        </div>
+
+        <input id="searchInput" class="search-input" type="search" placeholder="Search (NPV, TCO, ERP, Hershey, InstaPay)..." aria-label="Search flashcards" />
+
+        <div class="chip-group">
+          <button type="button" id="focusModeBtn" class="btn btn-outline-primary">⚡ Focus mode</button>
+          <button type="button" id="toggleAllBtn" class="btn btn-secondary">Reveal all</button>
+          <button type="button" id="shuffleBtn" class="btn">Shuffle</button>
+          <button type="button" id="resetBtn" class="btn btn-muted">Reset</button>
+        </div>
+      </div>
+
+      <!-- Row 2: Page Filter + Status Filter -->
+      <div class="toolbar-row">
+        <nav class="chip-group" id="pageFilters" aria-label="Filter by page number"></nav>
+
+        <div class="chip-group" aria-label="Filter by mastery status">
+          <button type="button" data-status="all" class="chip status-filter">All</button>
+          <button type="button" data-status="unmastered" class="chip status-filter">Remaining</button>
+          <button type="button" data-status="mastered" class="chip status-filter">Mastered</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Focus Mode -->
+    <section id="focusContainer" class="focus-wrap hidden"></section>
+
+    <!-- All Pages Mode -->
+    <main id="pagesContainer" class="pages-list"></main>
+
+    <footer class="site-footer">
+      <span>Shortcuts: <code>F</code> focus · <code>Space</code> flip · <code>←/→</code> move · <code>G</code> got it · <code>R</code> reveal all · <code>D</code> dark mode · <code>/</code> search</span>
+      <span>Organized by PDF pages 14–17 (L5) &amp; 20–23 (L6) · Progress auto-saved.</span>
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'is217_l5_l6_fc_v1';
+    const THEME_KEY = 'is217_l5_l6_theme_v1';
+
+    const PAGES = [
+      /* ================= LECTURE 5 (Pages 14–17) ================= */
+      {
+        lecture: 5,
+        page: 14,
+        pageTitle: "TCO, Benefits & Worked Example",
+        sections: [
+          {
+            title: "Why evaluate?",
+            cards: [
+              {
+                id: 1,
+                q: "What are the 3 purposes of evaluating an IS investment?",
+                a: "<strong>Justify</strong> (convince management to fund), <strong>Choose</strong> (compare alternatives fairly), and <strong>Control</strong> (measure afterwards whether benefits arrived)."
+              }
+            ]
+          },
+          {
+            title: "Costs: total cost of ownership (TCO)",
+            cards: [
+              {
+                id: 2,
+                q: "List the 6 components of Total Cost of Ownership (TCO).",
+                a: "1) <strong>Hardware</strong> (servers, devices, network) · 2) <strong>Software</strong> (licences, subscriptions, development) · 3) <strong>Implementation</strong> (consultants, configuration, data conversion) · 4) <strong>Training</strong> (staff time away from work) · 5) <strong>Operation</strong> (support, hosting, electricity, upgrades) · 6) <strong>Change</strong> (productivity dip while people adapt)."
+              },
+              {
+                id: 3,
+                q: "Why should options be compared on TCO instead of purchase price?",
+                a: "Purchase price is often <strong>under one third</strong> of TCO. Hidden costs (support, training, downtime, upgrades) dominate over the system's life. Compare options on TCO over <strong>3 to 5 years</strong>."
+              },
+              {
+                id: 4,
+                q: "Tangible vs. Intangible benefits — give examples of each.",
+                a: "<strong>Tangible</strong> (measured in money): lower inventory costs, fewer staff hours, fewer delivery errors.<br><strong>Intangible</strong> (real but hard to measure): better decisions, higher customer satisfaction, improved reputation."
+              }
+            ]
+          },
+          {
+            title: "Four financial methods: one worked example",
+            cards: [
+              {
+                id: 5,
+                q: "NileCare ordering portal: what are the cash flows and cumulative totals (Years 0–4)?",
+                a: "Investment: <strong>−600,000 EGP</strong>; Net benefit: <strong>+250,000 EGP/year</strong> for 4 years.<br>Cumulative (EGP): Yr 0 <code>−600,000</code> · Yr 1 <code>−350,000</code> · Yr 2 <code>−100,000</code> · Yr 3 <code>+150,000</code> · Yr 4 <code>+400,000</code>.<br>Payback crosses zero at <strong>2.4 years</strong>."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        lecture: 5,
+        page: 15,
+        pageTitle: "Financial Methods & Cost-Benefit Analysis",
+        sections: [
+          {
+            title: "Four financial methods: formulas & NileCare results",
+            cards: [
+              {
+                id: 6,
+                q: "Payback period: formula, NileCare result, and main weakness?",
+                a: "Formula: <code>Investment / annual net benefit</code> = <code>600,000 / 250,000</code> = <strong>2.4 years</strong>.<br>Strength: simple first filter (many firms reject over 3 yrs). Weakness: ignores benefits after payback and the <strong>time value of money</strong>."
+              },
+              {
+                id: 7,
+                q: "ROI: formula, NileCare result, and main weakness?",
+                a: "Formula: <code>(Total benefits − total cost) / total cost × 100%</code> = <code>(1,000,000 − 600,000) / 600,000</code> = <strong>66.7%</strong> over 4 years.<br>Strength: easy to compare. Weakness: ignores <strong>when the money arrives</strong>."
+              },
+              {
+                id: 8,
+                q: "NPV: formula, acceptance rule, and NileCare result at 20%?",
+                a: "Formula: <code>Σ CF_t / (1 + r)^t − initial cost</code>. Accept if <strong>NPV &gt; 0</strong>.<br>At 20%, discount factors are <code>0.8333, 0.6944, 0.5787, 0.4823</code> → PVs: <code>208,333 + 173,611 + 144,676 + 120,563 = 647,184</code> → <strong>NPV = +47,184 EGP</strong>."
+              },
+              {
+                id: 9,
+                q: "IRR: definition, acceptance rule, and NileCare result?",
+                a: "The discount rate at which <strong>NPV = 0</strong>. Compare with the required return (hurdle rate).<br>NileCare IRR is about <strong>24%</strong> (&gt; 20% hurdle rate → <strong>accept</strong>)."
+              }
+            ]
+          },
+          {
+            title: "Choosing methods",
+            cards: [
+              {
+                id: 10,
+                q: "Which methods include Time Value of Money (TVM), and what is each best used for?",
+                a: "<strong>No TVM:</strong> Payback (quick screening, cash-tight firms) · ROI (simple project comparison).<br><strong>Yes TVM:</strong> NPV (main accept/reject decision) · IRR (comparing with a required return)."
+              }
+            ]
+          },
+          {
+            title: "Cost-benefit analysis process",
+            cards: [
+              {
+                id: 11,
+                q: "What are the 5 steps of the Cost-Benefit Analysis process?",
+                a: "<strong>1. Identify</strong> (all costs &amp; benefits over life) → <strong>2. Quantify</strong> (money values where possible) → <strong>3. Time</strong> (place in exact years) → <strong>4. Evaluate</strong> (payback, ROI, NPV) → <strong>5. Test</strong> (sensitivity to key assumptions)."
+              },
+              {
+                id: 12,
+                q: "What is sensitivity analysis, and what are the limits of financial methods?",
+                a: "<strong>Sensitivity analysis:</strong> test what happens if benefits are <strong>30% lower</strong> or costs <strong>30% higher</strong> — does the decision change?<br><strong>Limits:</strong> intangibles are hard to price, estimates are often optimistic, and some systems are strategically necessary → add multi-criteria analysis."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        lecture: 5,
+        page: 16,
+        pageTitle: "Multi-criteria Analysis & Innovation",
+        sections: [
+          {
+            title: "Multi-criteria analysis: weighted scoring",
+            cards: [
+              {
+                id: 13,
+                q: "NileCare weighted scoring (out of 500): criteria weights and option totals?",
+                a: "Weights: Cost (30), Business fit (25), Ease of use (20), Vendor support (15), Scalability (10).<br>Totals: Off-the-shelf = <strong>345</strong> · <strong>Odoo ERP = 380 (winner)</strong> · Custom build = <strong>315</strong>.<br>Note: changing the weights may change the winner."
+              },
+              {
+                id: 14,
+                q: "What is AHP (Analytic Hierarchy Process)?",
+                a: "A structured method that compares criteria <strong>two at a time</strong> ('is cost more important than fit, and by how much?') to derive weights with a <strong>consistency check</strong>. Useful for large, contested decisions."
+              }
+            ]
+          },
+          {
+            title: "Innovation: adoption and implementation",
+            cards: [
+              {
+                id: 15,
+                q: "What are the 3 levels of innovation mentioned in Lecture 5?",
+                a: "1) <strong>Improve what exists</strong> (faster ordering screen) · 2) <strong>Change how work is done</strong> (barcode scanning) · 3) <strong>Change the business model</strong> (pharmacies order by app)."
+              },
+              {
+                id: 16,
+                q: "Everett Rogers' diffusion of innovations: name the 5 groups and their percentages.",
+                a: "Innovators <strong>2.5%</strong> · Early adopters <strong>13.5%</strong> · Early majority <strong>34%</strong> · Late majority <strong>34%</strong> · Laggards <strong>16%</strong>.<br>Strategy: <strong>win the early adopters first</strong>; their example persuades the majority."
+              },
+              {
+                id: 17,
+                q: "What are the 5 attributes that make an innovation easy to adopt?",
+                a: "<strong>Relative advantage</strong> (clearly better than now) · <strong>Compatibility</strong> (fits values, habits, systems) · <strong>Trialability</strong> (can be tried small first) · <strong>Observability</strong> (visible results) · <strong>Low complexity</strong> (easy to understand and use)."
+              },
+              {
+                id: 18,
+                q: "What are the 5 keys to implementing an innovation successfully?",
+                a: "<strong>Pilot first</strong> (one warehouse/group) · <strong>Find champions</strong> (respected staff) · <strong>Train properly</strong> (hands-on at launch) · <strong>Manage resistance</strong> (explain why, listen, adjust) · <strong>Measure benefits</strong> (compare actuals vs. business case)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        lecture: 5,
+        page: 17,
+        pageTitle: "NileCare Business Case Summary",
+        sections: [
+          {
+            title: "NileCare: the business case on one slide",
+            cards: [
+              {
+                id: 19,
+                q: "Summarize NileCare's complete Lecture 5 business case.",
+                a: "<strong>Investment:</strong> 600,000 EGP (ordering portal + warehouse system).<br><strong>Financials:</strong> Payback <strong>2.4 yrs</strong> · ROI <strong>66.7%</strong> · NPV <strong>+47,184 EGP</strong> at 20% · IRR <strong>~24%</strong>.<br><strong>Choice:</strong> Odoo ERP wins weighted scoring (<strong>380/500</strong>).<br><strong>Intangibles:</strong> happier pharmacies, better data for managers.<br><strong>Rollout:</strong> pilot in one warehouse, early-adopter pharmacies first."
+              }
+            ]
+          }
+        ]
+      },
+
+      /* ================= LECTURE 6 (Pages 20–23) ================= */
+      {
+        lecture: 6,
+        page: 20,
+        pageTitle: "E-business, E-commerce & Revenue Models",
+        sections: [
+          {
+            title: "E-business vs. e-commerce",
+            cards: [
+              {
+                id: 20,
+                q: "What is the difference between E-business and E-commerce?",
+                a: "<strong>E-business</strong> uses digital technology across the <em>whole</em> business: internal processes, suppliers, partners, and customers.<br><strong>E-commerce</strong> is buying and selling goods/services online — <strong>one part</strong> of e-business (web shop, payment, delivery)."
+              }
+            ]
+          },
+          {
+            title: "Types of e-commerce",
+            cards: [
+              {
+                id: 21,
+                q: "List the 4 main types of e-commerce with an example of each. Which is largest by value?",
+                a: "<strong>B2C</strong>: Business to consumer (Jumia) · <strong>B2B</strong>: Business to business (NileCare → pharmacies) · <strong>C2C</strong>: Consumer to consumer (Dubizzle) · <strong>G2C / G2B</strong>: Government to citizens/businesses (bills, licences).<br><strong>B2B</strong> is far larger in value than B2C."
+              },
+              {
+                id: 22,
+                q: "Compare the 3 B2C models and the 3 B2B commerce forms.",
+                a: "<strong>B2C models:</strong> <strong>E-tailer</strong> (sells own stock), <strong>Marketplace</strong> (hosts sellers for a fee), <strong>Subscription</strong> (recurring access).<br><strong>B2B forms:</strong> <strong>E-procurement</strong> (online catalogues + approval workflows), <strong>B2B marketplaces</strong>, and <strong>EDI</strong> (direct computer-to-computer exchange of orders/invoices)."
+              }
+            ]
+          },
+          {
+            title: "How e-businesses make money",
+            cards: [
+              {
+                id: 23,
+                q: "Name the 6 e-business revenue models.",
+                a: "1) <strong>Advertising</strong> (free service paid by ads) · 2) <strong>Sales</strong> (selling goods/services/content) · 3) <strong>Subscription</strong> (recurring fee) · 4) <strong>Freemium</strong> (basic free, premium paid) · 5) <strong>Transaction fee</strong> (cut of each transaction) · 6) <strong>Affiliate</strong> (commission for referrals)."
+              }
+            ]
+          },
+          {
+            title: "The systems behind one online order",
+            cards: [
+              {
+                id: 24,
+                q: "What are the 5 systems that must work together behind one online order?",
+                a: "<strong>1. Browse</strong> (catalogue &amp; search) → <strong>2. Order</strong> (cart &amp; order system) → <strong>3. Pay</strong> (payment gateway &amp; fraud checks) → <strong>4. Fulfil</strong> (warehouse &amp; inventory) → <strong>5. Deliver and support</strong> (logistics tracking &amp; customer service)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        lecture: 6,
+        page: 21,
+        pageTitle: "Networks, E-government & E-commerce in Egypt",
+        sections: [
+          {
+            title: "Internet, intranet and extranet",
+            cards: [
+              {
+                id: 25,
+                q: "Compare Internet, Extranet, and Intranet (with NileCare examples).",
+                a: "<strong>Internet:</strong> anyone — public info &amp; commerce (NileCare public website).<br><strong>Extranet:</strong> selected outside partners (NileCare ordering portal for registered pharmacies).<br><strong>Intranet:</strong> employees only (staff procedures, HR forms). Both intranet &amp; extranet are <strong>restricted and authenticated</strong>."
+              }
+            ]
+          },
+          {
+            title: "E-government and e-commerce in Egypt",
+            cards: [
+              {
+                id: 26,
+                q: "What are the 3 forms of e-government in Egypt?",
+                a: "<strong>G2C</strong> (bills, fines, certificates, applications) · <strong>G2B</strong> (tax filing, licences, e-procurement) · <strong>G2G</strong> (shared data between ministries; less paperwork). Delivered nationally via Egypt's <strong>Digital Egypt</strong> platform."
+              },
+              {
+                id: 27,
+                q: "List the 6 benefits of e-business and the 6 e-commerce challenges in Egypt.",
+                a: "<strong>Benefits:</strong> global reach, lower costs, 24/7 availability, customer data, personalisation, speed.<br><strong>Egypt challenges:</strong> trust (fear of fraud/non-delivery), payment preferences (COD), logistics/addresses outside big cities, security/phishing, digital skills, and regulation."
+              },
+              {
+                id: 28,
+                q: "How do Egyptians pay online? Also define mobile commerce, social commerce & super apps.",
+                a: "<strong>Payments:</strong> Cards · Mobile wallets · Instant payments (<strong>InstaPay</strong>, launched 2022) · Payment networks (<strong>Fawry</strong>) · Cash on delivery (important for trust, costly/risky).<br><strong>Channels:</strong> Mobile commerce (phone shopping), Social commerce (social pages &amp; messaging), Location-based services, Super apps (one app for pay/ride/food/shop)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        lecture: 6,
+        page: 22,
+        pageTitle: "Enterprise Resource Planning (ERP), SCM & CRM",
+        sections: [
+          {
+            title: "Enterprise resource planning (ERP)",
+            cards: [
+              {
+                id: 29,
+                q: "What does an ERP system do, and what are its 3 core benefits?",
+                a: "Integrates main business processes around <strong>one shared database</strong> in real time (MDM from Lecture 3 built into architecture).<br>Benefits: <strong>one database</strong> (no re-typing), <strong>best practices</strong> (built-in standard processes), and <strong>one view</strong> (management sees the whole organisation)."
+              },
+              {
+                id: 30,
+                q: "Name the 6 typical ERP modules and the 4 major ERP vendors.",
+                a: "<strong>Modules:</strong> Finance &amp; accounting, HR, Sales, Purchasing, Inventory &amp; warehouse, Manufacturing.<br><strong>Vendors:</strong> <strong>SAP</strong> (S/4HANA — large global) · <strong>Oracle</strong> (Fusion Cloud ERP — large/mid) · <strong>Microsoft</strong> (Dynamics 365 — mid-size) · <strong>Odoo</strong> (open-source core — SMEs, popular in Egypt)."
+              }
+            ]
+          },
+          {
+            title: "Supply chain management (SCM) and CRM",
+            cards: [
+              {
+                id: 31,
+                q: "SCM: compare Push vs. Pull and explain the Bullwhip effect.",
+                a: "<strong>Push</strong> = produce to forecast · <strong>Pull</strong> = produce to actual demand.<br><strong>Bullwhip effect:</strong> small demand changes grow into large swings up the supply chain; <strong>shared real-time data</strong> reduces it."
+              },
+              {
+                id: 32,
+                q: "CRM: Operational vs. Analytical, and what is Customer Lifetime Value (CLV)?",
+                a: "<strong>Operational CRM:</strong> sales, marketing &amp; service processes; every contact recorded.<br><strong>Analytical CRM:</strong> analyses customer data to find the most valuable customers.<br><strong>CLV:</strong> total value of a customer over the entire relationship — guides where to invest."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        lecture: 6,
+        page: 23,
+        pageTitle: "Implementing ERP, Hershey Case & NileCare Plan",
+        sections: [
+          {
+            title: "Implementing an enterprise system",
+            cards: [
+              {
+                id: 33,
+                q: "What are the 5 stages of implementing an enterprise system?",
+                a: "<strong>1. Plan</strong> (scope, budget, team, vendor) → <strong>2. Analyse</strong> (map current to ERP processes) → <strong>3. Configure</strong> (setup modules, migrate data) → <strong>4. Test and train</strong> (end-to-end testing &amp; training) → <strong>5. Go live and support</strong> (switch over, fix, improve)."
+              },
+              {
+                id: 34,
+                q: "State ERP benefits vs. risks — should you customise heavily or adapt processes?",
+                a: "<strong>Benefits:</strong> integrated consistent data, standardised efficient processes, better visibility.<br><strong>Risks:</strong> high cost/long projects, forced processes, staff resistance &amp; go-live disruption.<br><strong>Rule:</strong> <em>adapting business processes to the ERP</em> is usually cheaper and safer than heavily customising the ERP."
+              }
+            ]
+          },
+          {
+            title: "Failure case: Hershey’s ERP launch (1999)",
+            cards: [
+              {
+                id: 35,
+                q: "Hershey's ERP launch (1999): what went wrong, impact, and key lessons?",
+                a: "<strong>What went wrong:</strong> shortened schedule, too little testing, and went live just before <strong>Halloween</strong> (busiest season).<br><strong>Impact:</strong> roughly <strong>$100 million</strong> of orders went unfilled; lost sales, profits &amp; share price drop.<br><strong>Lessons:</strong> never go live at your busiest time; test with real volumes first."
+              }
+            ]
+          },
+          {
+            title: "NileCare: e-business and ERP plan",
+            cards: [
+              {
+                id: 36,
+                q: "Summarize NileCare's Lecture 6 e-business and ERP plan.",
+                a: "<strong>Extranet:</strong> B2B ordering portal for registered pharmacies (order history &amp; credit).<br><strong>Payments:</strong> instant transfer &amp; wallets to reduce cash collection by drivers.<br><strong>ERP:</strong> Odoo modules (sales, inventory, purchasing, accounting). <strong>CRM:</strong> record every contact &amp; find top customers.<br><strong>Rollout:</strong> pilot in one warehouse <strong>outside peak season</strong> (remember Hershey)."
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const FLAT_ALL = [];
+    PAGES.forEach(p => p.sections.forEach(s => s.cards.forEach(c => {
+      FLAT_ALL.push({ ...c, lecture: p.lecture, page: p.page, pageTitle: p.pageTitle, sectionTitle: s.title });
+    })));
+    const TOTAL = FLAT_ALL.length;
+    document.getElementById('totalCount').textContent = TOTAL;
+
+    // Theme handling
+    function getInitialTheme() {
+      try {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === 'dark' || saved === 'light') return saved;
+      } catch {}
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
+    let currentTheme = getInitialTheme();
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', currentTheme);
+      document.getElementById('themeBtn').textContent = currentTheme === 'dark' ? '☀️ Light' : '🌙 Dark';
+    }
+    function toggleTheme() {
+      currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem(THEME_KEY, currentTheme); } catch {}
+      applyTheme();
+    }
+
+    // Persistent mastery state
+    function loadMastered() {
+      try { return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')); }
+      catch { return new Set(); }
+    }
+    function saveMastered() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...masteredSet])); } catch {}
+    }
+
+    const masteredSet = loadMastered();
+    const openSet = new Set();
+    let activeLecture = 'all'; // 'all' | '5' | '6'
+    let activePage = 'all';
+    let activeStatus = 'all';
+    let searchQuery = '';
+    let focusMode = false;
+    let focusIndex = 0;
+    let focusOpen = false;
+    let shuffledOrder = null;
+
+    const pagesContainer = document.getElementById('pagesContainer');
+    const focusContainer = document.getElementById('focusContainer');
+    const pageFiltersEl = document.getElementById('pageFilters');
+    const searchInput = document.getElementById('searchInput');
+    const focusModeBtn = document.getElementById('focusModeBtn');
+    const toggleAllBtn = document.getElementById('toggleAllBtn');
+
+    const stripHtml = (s) => s.replace(/<[^>]+>/g, ' ').toLowerCase();
+
+    function matchesFilters(card) {
+      if (activeLecture !== 'all' && String(card.lecture) !== activeLecture) return false;
+      if (activePage !== 'all' && String(card.page) !== activePage) return false;
+      const isM = masteredSet.has(card.id);
+      if (activeStatus === 'mastered' && !isM) return false;
+      if (activeStatus === 'unmastered' && isM) return false;
+      if (searchQuery) {
+        const hay = stripHtml(`${card.q} ${card.a} ${card.sectionTitle} ${card.pageTitle} lecture ${card.lecture} page ${card.page}`);
+        if (!hay.includes(searchQuery)) return false;
+      }
+      return true;
+    }
+
+    function getFilteredFlat() {
+      let list = FLAT_ALL.filter(matchesFilters);
+      if (shuffledOrder) {
+        const pos = new Map(shuffledOrder.map((id, i) => [id, i]));
+        list = list.slice().sort((a, b) => pos.get(a.id) - pos.get(b.id));
+      }
+      return list;
+    }
+
+    function renderPageFilterChips() {
+      const availablePages = activeLecture === 'all' ? PAGES : PAGES.filter(p => String(p.lecture) === activeLecture);
+      if (activePage !== 'all' && !availablePages.some(p => String(p.page) === activePage)) {
+        activePage = 'all';
+      }
+      const rangeLabel = activeLecture === '5' ? 'All L5 (14–17)' : (activeLecture === '6' ? 'All L6 (20–23)' : 'All pages');
+      pageFiltersEl.innerHTML = [
+        `<button type="button" data-page="all" class="chip page-filter ${activePage === 'all' ? 'is-active' : ''}">${rangeLabel}</button>`,
+        ...availablePages.map(p =>
+          `<button type="button" data-page="${p.page}" class="chip page-filter ${p.lecture === 5 ? 'lec-5' : 'lec-6'} ${activePage === String(p.page) ? 'is-active' : ''}">p.${p.page}</button>`
+        )
+      ].join('');
+      pageFiltersEl.querySelectorAll('.page-filter').forEach(btn => {
+        btn.addEventListener('click', () => { activePage = btn.dataset.page; focusIndex = 0; focusOpen = false; render(); });
+      });
+    }
+
+    function updateHeaderAndControls() {
+      const m = masteredSet.size;
+      const pct = Math.round((m / TOTAL) * 100);
+      document.getElementById('masteredCount').textContent = m;
+      document.getElementById('percentText').textContent = `(${pct}%)`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      document.querySelectorAll('.lec-filter').forEach(b => {
+        b.classList.toggle('is-active', b.dataset.lec === activeLecture);
+      });
+      document.querySelectorAll('.status-filter').forEach(b => {
+        b.classList.toggle('is-status-active', b.dataset.status === activeStatus);
+      });
+
+      renderPageFilterChips();
+
+      focusModeBtn.className = focusMode ? 'btn btn-primary' : 'btn btn-outline-primary';
+      focusModeBtn.textContent = focusMode ? '☰ All pages' : '⚡ Focus mode';
+
+      toggleAllBtn.classList.toggle('hidden', focusMode);
+      if (!focusMode) {
+        const vis = getFilteredFlat();
+        const allOpen = vis.length > 0 && vis.every(c => openSet.has(c.id));
+        toggleAllBtn.textContent = allOpen ? 'Hide all' : 'Reveal all';
+      }
+    }
+
+    function renderFocusMode() {
+      const list = getFilteredFlat();
+      pagesContainer.classList.add('hidden');
+      focusContainer.classList.remove('hidden');
+
+      if (!list.length) {
+        focusContainer.innerHTML = `
+          <div class="empty-state">
+            <strong>No cards match your current filter.</strong>
+            <button type="button" id="clearEmptyBtn" class="btn btn-outline-primary">Show all cards</button>
+          </div>`;
+        document.getElementById('clearEmptyBtn').addEventListener('click', clearFilters);
+        return;
+      }
+
+      if (focusIndex >= list.length) focusIndex = list.length - 1;
+      if (focusIndex < 0) focusIndex = 0;
+
+      const c = list[focusIndex];
+      const isM = masteredSet.has(c.id);
+      const lecColor = c.lecture === 5 ? 'var(--l5)' : 'var(--l6)';
+
+      focusContainer.innerHTML = `
+        <div class="focus-meta">
+          <div class="chip-group">
+            <span class="page-badge" style="background:${lecColor}">L${c.lecture} · Page ${c.page}</span>
+            <span>${c.sectionTitle}</span>
+          </div>
+          <span style="font-family:ui-monospace,monospace">${focusIndex + 1} / ${list.length}</span>
+        </div>
+
+        <article id="focusCard" class="focus-card ${focusOpen ? 'is-open' : ''} ${isM ? 'is-mastered' : ''}">
+          <div class="card-top">
+            <span class="card-id">#${c.id} · ${c.pageTitle}</span>
+            <span class="card-id" style="color:${isM ? 'var(--success)' : 'var(--muted)'};font-weight:${isM ? '700' : '400'}">${isM ? 'Mastered ✓' : 'Click card or press Space'}</span>
+          </div>
+
+          <div style="margin:auto 0;padding:0.5rem 0;display:grid;gap:0.9rem">
+            <p class="focus-q">${c.q}</p>
+            <div class="focus-a">${c.a}</div>
+          </div>
+
+          <div class="card-hint">${focusOpen ? 'Tap to hide answer ↑' : 'Tap to reveal answer ↓'}</div>
+        </article>
+
+        <div class="focus-actions">
+          <button type="button" id="focusPrev" class="btn" ${focusIndex === 0 ? 'disabled' : ''}>← Prev</button>
+          <div class="chip-group">
+            <button type="button" id="focusFlip" class="btn btn-secondary">${focusOpen ? 'Hide' : 'Flip (Space)'}</button>
+            <button type="button" id="focusGotIt" class="btn ${isM ? 'btn-outline-success' : 'btn-success'}">${isM ? 'Unmark' : 'Got it ✓ (G)'}</button>
+          </div>
+          <button type="button" id="focusNext" class="btn" ${focusIndex >= list.length - 1 ? 'disabled' : ''}>Next →</button>
+        </div>
+      `;
+
+      const flip = () => { focusOpen = !focusOpen; render(); };
+      document.getElementById('focusCard').addEventListener('click', flip);
+      document.getElementById('focusFlip').addEventListener('click', flip);
+      document.getElementById('focusPrev').addEventListener('click', () => { if (focusIndex > 0) { focusIndex--; focusOpen = false; render(); } });
+      document.getElementById('focusNext').addEventListener('click', () => { if (focusIndex < list.length - 1) { focusIndex++; focusOpen = false; render(); } });
+      document.getElementById('focusGotIt').addEventListener('click', () => {
+        if (masteredSet.has(c.id)) masteredSet.delete(c.id);
+        else {
+          masteredSet.add(c.id);
+          if (activeStatus !== 'unmastered' && focusIndex < list.length - 1) focusIndex++;
+        }
+        focusOpen = false;
+        saveMastered();
+        render();
+      });
+    }
+
+    function renderAllPages() {
+      focusContainer.classList.add('hidden');
+      pagesContainer.classList.remove('hidden');
+
+      const visiblePages = PAGES.map(p => {
+        const secs = p.sections.map(sec => {
+          const cards = sec.cards
+            .map(c => ({ ...c, lecture: p.lecture, page: p.page, pageTitle: p.pageTitle, sectionTitle: sec.title }))
+            .filter(matchesFilters);
+          return { ...sec, cards };
+        }).filter(s => s.cards.length > 0);
+        return { ...p, sections: secs };
+      }).filter(p => p.sections.length > 0);
+
+      if (!visiblePages.length) {
+        pagesContainer.innerHTML = `
+          <div class="empty-state">
+            <strong>No cards match your current filter.</strong>
+            <button type="button" id="clearEmptyBtn" class="btn btn-outline-primary">Show all cards</button>
+          </div>`;
+        document.getElementById('clearEmptyBtn').addEventListener('click', clearFilters);
+        return;
+      }
+
+      pagesContainer.innerHTML = visiblePages.map(p => {
+        const pageAllIds = PAGES.find(x => x.page === p.page).sections.flatMap(s => s.cards.map(c => c.id));
+        const pageMastered = pageAllIds.filter(id => masteredSet.has(id)).length;
+        const pageDone = pageMastered === pageAllIds.length;
+        const secColor = p.lecture === 5 ? 'var(--l5)' : 'var(--l6)';
+        const secSoft = p.lecture === 5 ? 'var(--l5-soft)' : 'var(--l6-soft)';
+
+        return `
+          <section class="page-section" style="--sec-color:${secColor};--sec-soft:${secSoft}">
+            <div class="page-header">
+              <div class="page-title-wrap">
+                <span class="page-badge">Page ${p.page}</span>
+                <span class="lec-pill">Lecture ${p.lecture}</span>
+                <h2>${p.pageTitle}</h2>
+              </div>
+              <div class="page-meta">
+                <span>${pageMastered}/${pageAllIds.length}</span>
+                <button type="button" class="btn ${pageDone ? 'btn-success' : ''}" style="padding:0.2rem 0.55rem;font-size:0.72rem" data-page-done="${p.page}">
+                  ${pageDone ? 'Page done ✓' : 'Mark page done'}
+                </button>
+              </div>
+            </div>
+
+            ${p.sections.map(sec => `
+              <div class="subsection">
+                <h3><span class="sub-dot"></span><span>${sec.title}</span></h3>
+                <div class="cards-grid">
+                  ${sec.cards.map(c => {
+                    const isOpen = openSet.has(c.id);
+                    const isM = masteredSet.has(c.id);
+                    return `
+                      <article class="flashcard ${isOpen ? 'is-open' : ''} ${isM ? 'is-mastered' : ''}" data-card="${c.id}">
+                        <div class="card-top">
+                          <span class="card-id">#${c.id} · p.${p.page}</span>
+                          <button type="button" class="master-btn ${isM ? 'is-on' : ''}" data-master="${c.id}">
+                            ${isM ? 'Got it ✓' : 'Got it?'}
+                          </button>
+                        </div>
+                        <p class="card-q">${c.q}</p>
+                        <div class="card-a">${c.a}</div>
+                        <span class="card-hint">
+                          <span class="hint-show">Click to reveal ↓</span>
+                          <span class="hint-hide">Click to hide ↑</span>
+                        </span>
+                      </article>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </section>
+        `;
+      }).join('');
+
+      pagesContainer.querySelectorAll('[data-card]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          if (e.target.closest('[data-master]')) return;
+          const id = Number(el.dataset.card);
+          if (openSet.has(id)) openSet.delete(id);
+          else openSet.add(id);
+          el.classList.toggle('is-open', openSet.has(id));
+          updateHeaderAndControls();
+        });
+      });
+
+      pagesContainer.querySelectorAll('[data-master]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = Number(btn.dataset.master);
+          if (masteredSet.has(id)) masteredSet.delete(id);
+          else masteredSet.add(id);
+          saveMastered();
+          render();
+        });
+      });
+
+      pagesContainer.querySelectorAll('[data-page-done]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pNum = Number(btn.dataset.pageDone);
+          const ids = PAGES.find(x => x.page === pNum).sections.flatMap(s => s.cards.map(c => c.id));
+          const allDone = ids.every(id => masteredSet.has(id));
+          ids.forEach(id => allDone ? masteredSet.delete(id) : masteredSet.add(id));
+          saveMastered();
+          render();
+        });
+      });
+    }
+
+    function clearFilters() {
+      activeLecture = 'all';
+      activePage = 'all';
+      activeStatus = 'all';
+      searchQuery = '';
+      searchInput.value = '';
+      focusIndex = 0;
+      render();
+    }
+
+    function render() {
+      updateHeaderAndControls();
+      if (focusMode) renderFocusMode();
+      else renderAllPages();
+    }
+
+    // Bind global controls
+    document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+
+    document.querySelectorAll('.lec-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeLecture = btn.dataset.lec;
+        activePage = 'all';
+        focusIndex = 0;
+        focusOpen = false;
+        render();
+      });
+    });
+
+    document.querySelectorAll('.status-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeStatus = btn.dataset.status;
+        focusIndex = 0;
+        focusOpen = false;
+        render();
+      });
+    });
+
+    searchInput.addEventListener('input', () => {
+      searchQuery = searchInput.value.trim().toLowerCase();
+      focusIndex = 0;
+      focusOpen = false;
+      render();
+    });
+
+    focusModeBtn.addEventListener('click', () => {
+      focusMode = !focusMode;
+      focusOpen = false;
+      render();
+    });
+
+    toggleAllBtn.addEventListener('click', () => {
+      const ids = getFilteredFlat().map(c => c.id);
+      const allOpen = ids.every(id => openSet.has(id));
+      ids.forEach(id => allOpen ? openSet.delete(id) : openSet.add(id));
+      render();
+    });
+
+    document.getElementById('shuffleBtn').addEventListener('click', () => {
+      const ids = FLAT_ALL.map(c => c.id);
+      for (let i = ids.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [ids[i], ids[j]] = [ids[j], ids[i]];
+      }
+      shuffledOrder = ids;
+      focusMode = true;
+      focusIndex = 0;
+      focusOpen = false;
+      render();
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      masteredSet.clear();
+      openSet.clear();
+      shuffledOrder = null;
+      saveMastered();
+      clearFilters();
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      const inInput = e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA';
+      if (e.key === '/' && !inInput) {
+        e.preventDefault();
+        searchInput.focus();
+        return;
+      }
+      if (inInput) return;
+
+      const k = e.key.toLowerCase();
+      if (k === 'd') {
+        toggleTheme();
+      } else if (k === 'f') {
+        focusMode = !focusMode;
+        focusOpen = false;
+        render();
+      } else if (k === 'r' && !focusMode) {
+        toggleAllBtn.click();
+      } else if (focusMode) {
+        const list = getFilteredFlat();
+        if (!list.length) return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          focusOpen = !focusOpen;
+          render();
+        } else if (e.key === 'ArrowRight' && focusIndex < list.length - 1) {
+          focusIndex++; focusOpen = false; render();
+        } else if (e.key === 'ArrowLeft' && focusIndex > 0) {
+          focusIndex--; focusOpen = false; render();
+        } else if (k === 'g') {
+          const id = list[focusIndex].id;
+          if (!masteredSet.has(id)) {
+            masteredSet.add(id);
+            if (activeStatus !== 'unmastered' && focusIndex < list.length - 1) focusIndex++;
+          } else {
+            masteredSet.delete(id);
+          }
+          focusOpen = false;
+          saveMastered();
+          render();
+        }
+      }
+    });
+
+    applyTheme();
+    render();
+  </script>
+</body>
+</html>
