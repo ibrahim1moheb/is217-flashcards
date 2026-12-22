@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>IS217 Lectures 5, 6 &amp; 8 — Flashcards by Page &amp; Title</title>
   <meta name="description" content="Simple, styled interactive flashcards for IS217 Lectures 5, 6, and 8 organized by PDF page number and exact section titles, with dark mode and fast-study controls." />
   <style>
@@ -145,6 +145,42 @@
 
     button {
       cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .mobile-filter-toggle {
+      display: none;
+    }
+
+    .mobile-bottom-bar {
+      display: none;
+    }
+
+    .filter-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      font-size: 0.68rem;
+      border-radius: 99px;
+      background: var(--primary);
+      color: var(--primary-ink);
+      font-weight: 700;
+    }
+
+    .toolbar-collapsible {
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .swipe-hint {
+      display: none;
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-align: center;
     }
 
     .btn {
@@ -612,12 +648,158 @@
     }
 
     @media (max-width: 680px) {
+      .container {
+        padding: 0 0.78rem calc(5.5rem + env(safe-area-inset-bottom));
+      }
+
+      .site-header {
+        padding: 0.95rem 0 0.6rem;
+        gap: 0.5rem;
+      }
+
+      h1 {
+        font-size: 1.24rem;
+      }
+
+      .toolbar {
+        padding: 0.5rem 0;
+        margin-bottom: 1rem;
+        gap: 0.45rem;
+      }
+
+      .toolbar-top-mobile {
+        flex-wrap: nowrap;
+        gap: 0.4rem;
+      }
+
+      .lec-scroll {
+        flex: 1;
+        min-width: 0;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 2px;
+      }
+
+      .lec-scroll::-webkit-scrollbar {
+        display: none;
+      }
+
+      .lec-scroll .chip {
+        flex-shrink: 0;
+        min-height: 36px;
+        padding: 0.35rem 0.7rem;
+      }
+
+      .mobile-filter-toggle {
+        display: inline-flex;
+        flex-shrink: 0;
+        min-height: 36px;
+        padding: 0.35rem 0.68rem;
+      }
+
+      .toolbar-collapsible {
+        display: none;
+        padding-top: 0.35rem;
+        border-top: 1px dashed var(--border);
+      }
+
+      .toolbar.is-filters-open .toolbar-collapsible {
+        display: grid;
+      }
+
+      .page-scroll {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 2px;
+      }
+
+      .page-scroll::-webkit-scrollbar {
+        display: none;
+      }
+
+      .page-scroll .chip {
+        flex-shrink: 0;
+        min-height: 36px;
+      }
+
       .cards-grid {
         grid-template-columns: 1fr;
+        gap: 0.65rem;
       }
+
+      .flashcard {
+        padding: 0.95rem 0.95rem;
+      }
+
+      .master-btn {
+        min-height: 32px;
+        padding: 0.25rem 0.68rem;
+        font-size: 0.74rem;
+      }
+
       .search-input {
         max-width: none;
         width: 100%;
+        font-size: 16px; /* Prevents iOS Safari zoom on focus */
+        min-height: 42px;
+      }
+
+      .status-filter {
+        flex: 1;
+        min-height: 36px;
+        text-align: center;
+      }
+
+      .focus-card {
+        min-height: 280px;
+        padding: 1.15rem 1.05rem;
+        border-radius: 16px;
+      }
+
+      .focus-actions {
+        display: none; /* Replaced by thumb-friendly bottom bar */
+      }
+
+      .swipe-hint {
+        display: block;
+      }
+
+      .site-footer {
+        font-size: 0.72rem;
+      }
+
+      .mobile-bottom-bar {
+        display: flex;
+        align-items: center;
+        gap: 0.42rem;
+        position: fixed;
+        inset-inline: 0;
+        bottom: 0;
+        z-index: 50;
+        padding: 0.55rem 0.72rem calc(0.55rem + env(safe-area-inset-bottom));
+        background: var(--bg-bar);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid var(--border-strong);
+        box-shadow: 0 -6px 22px rgba(0, 0, 0, 0.12);
+      }
+
+      .mobile-bottom-bar .btn {
+        flex: 1;
+        min-height: 44px;
+        font-size: 0.82rem;
+        border-radius: 11px;
+        padding: 0.45rem 0.5rem;
+      }
+
+      .mobile-bottom-bar .btn-icon-sm {
+        flex: 0 0 44px;
+        padding: 0;
+        font-size: 1rem;
       }
     }
   </style>
@@ -641,38 +823,47 @@
     </header>
 
     <!-- Sticky Easy Controls -->
-    <div class="toolbar">
+    <div class="toolbar" id="toolbar">
       <div class="progress-track" aria-hidden="true">
         <div class="progress-fill" id="progressBar"></div>
       </div>
 
-      <!-- Row 1: Lecture selector + Search + Quick Actions -->
-      <div class="toolbar-row">
-        <div class="chip-group" aria-label="Filter by lecture">
+      <!-- Always-visible compact row (horizontal swipeable lecture chips + mobile Filter button) -->
+      <div class="toolbar-row toolbar-top-mobile">
+        <div class="chip-group lec-scroll" aria-label="Filter by lecture">
           <button type="button" data-lec="all" class="chip lec-filter">All (55)</button>
           <button type="button" data-lec="5" class="chip lec-5 lec-filter">Lecture 5 (19)</button>
           <button type="button" data-lec="6" class="chip lec-6 lec-filter">Lecture 6 (17)</button>
           <button type="button" data-lec="8" class="chip lec-8 lec-filter">Lecture 8 (19)</button>
         </div>
 
-        <input id="searchInput" class="search-input" type="search" placeholder="Search (NPV, ERP, CIA, 3-2-1-1, Law 151)..." aria-label="Search flashcards" />
-
-        <div class="chip-group">
-          <button type="button" id="focusModeBtn" class="btn btn-outline-primary">⚡ Focus mode</button>
-          <button type="button" id="toggleAllBtn" class="btn btn-secondary">Reveal all</button>
-          <button type="button" id="shuffleBtn" class="btn">Shuffle</button>
-          <button type="button" id="resetBtn" class="btn btn-muted">Reset</button>
-        </div>
+        <button type="button" id="mobileFilterBtn" class="btn mobile-filter-toggle" aria-expanded="false" aria-controls="toolbarCollapsible">
+          <span>Filters</span>
+          <span class="filter-badge hidden" id="activeFilterCount">0</span>
+        </button>
       </div>
 
-      <!-- Row 2: Page Filter + Status Filter -->
-      <div class="toolbar-row">
-        <nav class="chip-group" id="pageFilters" aria-label="Filter by page number"></nav>
+      <!-- Collapsible on mobile, always visible on desktop -->
+      <div class="toolbar-collapsible" id="toolbarCollapsible">
+        <div class="toolbar-row">
+          <input id="searchInput" class="search-input" type="search" placeholder="Search (NPV, ERP, CIA, 3-2-1-1, Law 151)..." aria-label="Search flashcards" />
 
-        <div class="chip-group" aria-label="Filter by mastery status">
-          <button type="button" data-status="all" class="chip status-filter">All</button>
-          <button type="button" data-status="unmastered" class="chip status-filter">Remaining</button>
-          <button type="button" data-status="mastered" class="chip status-filter">Mastered</button>
+          <div class="chip-group" style="flex-wrap:wrap">
+            <button type="button" id="focusModeBtn" class="btn btn-outline-primary">⚡ Focus mode</button>
+            <button type="button" id="toggleAllBtn" class="btn btn-secondary">Reveal all</button>
+            <button type="button" id="shuffleBtn" class="btn">Shuffle</button>
+            <button type="button" id="resetBtn" class="btn btn-muted">Reset</button>
+          </div>
+        </div>
+
+        <div class="toolbar-row">
+          <nav class="chip-group page-scroll" id="pageFilters" aria-label="Filter by page number"></nav>
+
+          <div class="chip-group" aria-label="Filter by mastery status" style="flex:1;min-width:190px;max-width:270px">
+            <button type="button" data-status="all" class="chip status-filter">All</button>
+            <button type="button" data-status="unmastered" class="chip status-filter">Remaining</button>
+            <button type="button" data-status="mastered" class="chip status-filter">Mastered</button>
+          </div>
         </div>
       </div>
     </div>
@@ -688,6 +879,9 @@
       <span>Organized by PDF pages 14–17 (L5), 20–23 (L6) &amp; 28–31 (L8) · Progress auto-saved.</span>
     </footer>
   </div>
+
+  <!-- Thumb-friendly Mobile Bottom Control Bar -->
+  <nav class="mobile-bottom-bar" id="mobileBottomBar" aria-label="Quick mobile controls"></nav>
 
   <script>
     const STORAGE_KEY = 'is217_l5_l6_l8_fc_v1';
@@ -1288,6 +1482,11 @@
     let focusOpen = false;
     let shuffledOrder = null;
 
+    const toolbar = document.getElementById('toolbar');
+    const mobileFilterBtn = document.getElementById('mobileFilterBtn');
+    const activeFilterCountEl = document.getElementById('activeFilterCount');
+    const mobileBottomBar = document.getElementById('mobileBottomBar');
+    let mobileFiltersOpen = false;
     const pagesContainer = document.getElementById('pagesContainer');
     const focusContainer = document.getElementById('focusContainer');
     const pageFiltersEl = document.getElementById('pageFilters');
@@ -1361,6 +1560,65 @@
         const allOpen = vis.length > 0 && vis.every(c => openSet.has(c.id));
         toggleAllBtn.textContent = allOpen ? 'Hide all' : 'Reveal all';
       }
+
+      const activeExtras = (activePage !== 'all' ? 1 : 0) + (activeStatus !== 'all' ? 1 : 0) + (searchQuery ? 1 : 0);
+      activeFilterCountEl.textContent = activeExtras;
+      activeFilterCountEl.classList.toggle('hidden', activeExtras === 0);
+      toolbar.classList.toggle('is-filters-open', mobileFiltersOpen);
+      mobileFilterBtn.setAttribute('aria-expanded', String(mobileFiltersOpen));
+      renderMobileBottomBar();
+    }
+
+    function renderMobileBottomBar() {
+      if (focusMode) {
+        const list = getFilteredFlat();
+        const c = list.length ? list[Math.min(focusIndex, list.length - 1)] : null;
+        const isM = c ? masteredSet.has(c.id) : false;
+        mobileBottomBar.innerHTML = `
+          <button type="button" class="btn btn-icon-sm" id="mbPrev" aria-label="Previous card" ${!c || focusIndex === 0 ? 'disabled' : ''}>←</button>
+          <button type="button" class="btn btn-secondary" id="mbFlip" ${!c ? 'disabled' : ''}>${focusOpen ? 'Hide' : 'Flip'}</button>
+          <button type="button" class="btn ${isM ? 'btn-outline-success' : 'btn-success'}" id="mbGotIt" ${!c ? 'disabled' : ''}>${isM ? 'Unmark' : 'Got it ✓'}</button>
+          <button type="button" class="btn btn-icon-sm" id="mbNext" aria-label="Next card" ${!c || focusIndex >= list.length - 1 ? 'disabled' : ''}>→</button>
+          <button type="button" class="btn btn-icon-sm" id="mbExitFocus" aria-label="Exit focus mode">☰</button>
+        `;
+        const prev = document.getElementById('mbPrev');
+        const next = document.getElementById('mbNext');
+        const flip = document.getElementById('mbFlip');
+        const gotIt = document.getElementById('mbGotIt');
+        if (prev) prev.addEventListener('click', () => { if (focusIndex > 0) { focusIndex--; focusOpen = false; render(); } });
+        if (next) next.addEventListener('click', () => { if (focusIndex < list.length - 1) { focusIndex++; focusOpen = false; render(); } });
+        if (flip) flip.addEventListener('click', () => { focusOpen = !focusOpen; render(); });
+        if (gotIt && c) gotIt.addEventListener('click', () => {
+          if (masteredSet.has(c.id)) masteredSet.delete(c.id);
+          else {
+            masteredSet.add(c.id);
+            if (activeStatus !== 'unmastered' && focusIndex < list.length - 1) focusIndex++;
+          }
+          focusOpen = false;
+          saveMastered();
+          render();
+        });
+        document.getElementById('mbExitFocus').addEventListener('click', () => { focusMode = false; focusOpen = false; render(); });
+      } else {
+        const vis = getFilteredFlat();
+        const allOpen = vis.length > 0 && vis.every(c => openSet.has(c.id));
+        mobileBottomBar.innerHTML = `
+          <button type="button" class="btn btn-primary" id="mbFocus">⚡ Focus</button>
+          <button type="button" class="btn btn-secondary" id="mbReveal">${allOpen ? 'Hide all' : 'Reveal all'}</button>
+          <button type="button" class="btn" id="mbShuffle">Shuffle</button>
+          <button type="button" class="btn btn-icon-sm" id="mbTop" aria-label="Scroll to top">↑</button>
+        `;
+        document.getElementById('mbFocus').addEventListener('click', () => {
+          focusMode = true;
+          focusOpen = false;
+          mobileFiltersOpen = false;
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        document.getElementById('mbReveal').addEventListener('click', () => toggleAllBtn.click());
+        document.getElementById('mbShuffle').addEventListener('click', () => document.getElementById('shuffleBtn').click());
+        document.getElementById('mbTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      }
     }
 
     function renderFocusMode() {
@@ -1408,6 +1666,8 @@
           <div class="card-hint">${focusOpen ? 'Tap to hide answer ↑' : 'Tap to reveal answer ↓'}</div>
         </article>
 
+        <div class="swipe-hint">Swipe ← / → to move between cards · Tap card to flip</div>
+
         <div class="focus-actions">
           <button type="button" id="focusPrev" class="btn" ${focusIndex === 0 ? 'disabled' : ''}>← Prev</button>
           <div class="chip-group">
@@ -1419,7 +1679,30 @@
       `;
 
       const flip = () => { focusOpen = !focusOpen; render(); };
-      document.getElementById('focusCard').addEventListener('click', flip);
+      const cardEl = document.getElementById('focusCard');
+      let touchStartX = null;
+      let touchStartY = null;
+      let swiped = false;
+      cardEl.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+        touchStartY = e.changedTouches[0].clientY;
+        swiped = false;
+      }, { passive: true });
+      cardEl.addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        touchStartX = null;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          swiped = true;
+          if (dx < 0 && focusIndex < list.length - 1) { focusIndex++; focusOpen = false; render(); }
+          else if (dx > 0 && focusIndex > 0) { focusIndex--; focusOpen = false; render(); }
+        }
+      }, { passive: true });
+      cardEl.addEventListener('click', () => {
+        if (swiped) { swiped = false; return; }
+        flip();
+      });
       document.getElementById('focusFlip').addEventListener('click', flip);
       document.getElementById('focusPrev').addEventListener('click', () => { if (focusIndex > 0) { focusIndex--; focusOpen = false; render(); } });
       document.getElementById('focusNext').addEventListener('click', () => { if (focusIndex < list.length - 1) { focusIndex++; focusOpen = false; render(); } });
@@ -1565,6 +1848,10 @@
 
     // Bind global controls
     document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+    mobileFilterBtn.addEventListener('click', () => {
+      mobileFiltersOpen = !mobileFiltersOpen;
+      updateHeaderAndControls();
+    });
 
     document.querySelectorAll('.lec-filter').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1613,9 +1900,11 @@
       }
       shuffledOrder = ids;
       focusMode = true;
+      mobileFiltersOpen = false;
       focusIndex = 0;
       focusOpen = false;
       render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
     document.getElementById('resetBtn').addEventListener('click', () => {
