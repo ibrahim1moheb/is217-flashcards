@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>IS217 Lectures 5, 6 &amp; 8 — Flashcards by Page &amp; Title</title>
-  <meta name="description" content="Simple, styled interactive flashcards for IS217 Lectures 5, 6, and 8 organized by PDF page number and exact section titles, with dark mode and fast-study controls." />
+  <title>IS217 Lectures 1, 5, 6 &amp; 8 — Flashcards by Page &amp; Title</title>
+  <meta name="description" content="Simple, styled interactive flashcards for IS217 Lectures 1, 5, 6, and 8 organized by PDF page number and exact section titles, with dark mode and mobile-friendly controls." />
   <style>
     :root {
       color-scheme: light;
@@ -20,6 +20,8 @@
       --primary-ink: #ffffff;
       --secondary: #ebf0f9;
       --secondary-ink: #1e2d4a;
+      --l1: #0f8e8a;
+      --l1-soft: #e4f5f4;
       --l5: #1f8a5b;
       --l5-soft: #e6f5ee;
       --l6: #2563eb;
@@ -48,6 +50,8 @@
       --primary-ink: #0b1220;
       --secondary: #212834;
       --secondary-ink: #dce3ef;
+      --l1: #3dd6d0;
+      --l1-soft: rgba(61, 214, 208, 0.16);
       --l5: #3fb97e;
       --l5-soft: rgba(63, 185, 126, 0.16);
       --l6: #60a5fa;
@@ -277,6 +281,12 @@
     .chip.is-status-active {
       background: var(--accent);
       border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .chip.lec-1.is-active {
+      background: var(--l1);
+      border-color: var(--l1);
       color: #ffffff;
     }
 
@@ -809,11 +819,11 @@
     <header class="site-header">
       <div>
         <p class="kicker">IS217 · Foundations of Information Systems</p>
-        <h1>Lectures 5, 6 &amp; 8 — Flashcards by Page &amp; Title</h1>
+        <h1>Lectures 1, 5, 6 &amp; 8 — Flashcards by Page &amp; Title</h1>
       </div>
       <div class="header-right">
         <div class="score-text">
-          <strong id="masteredCount">0</strong> / <span id="totalCount">55</span> mastered
+          <strong id="masteredCount">0</strong> / <span id="totalCount">67</span> mastered
           <span class="pct" id="percentText">(0%)</span>
         </div>
         <button type="button" id="themeBtn" class="btn btn-secondary" aria-label="Toggle dark mode">
@@ -831,7 +841,8 @@
       <!-- Always-visible compact row (horizontal swipeable lecture chips + mobile Filter button) -->
       <div class="toolbar-row toolbar-top-mobile">
         <div class="chip-group lec-scroll" aria-label="Filter by lecture">
-          <button type="button" data-lec="all" class="chip lec-filter">All (55)</button>
+          <button type="button" data-lec="all" class="chip lec-filter">All (67)</button>
+          <button type="button" data-lec="1" class="chip lec-1 lec-filter">Lecture 1 (12)</button>
           <button type="button" data-lec="5" class="chip lec-5 lec-filter">Lecture 5 (19)</button>
           <button type="button" data-lec="6" class="chip lec-6 lec-filter">Lecture 6 (17)</button>
           <button type="button" data-lec="8" class="chip lec-8 lec-filter">Lecture 8 (19)</button>
@@ -846,7 +857,7 @@
       <!-- Collapsible on mobile, always visible on desktop -->
       <div class="toolbar-collapsible" id="toolbarCollapsible">
         <div class="toolbar-row">
-          <input id="searchInput" class="search-input" type="search" placeholder="Search (NPV, ERP, CIA, 3-2-1-1, Law 151)..." aria-label="Search flashcards" />
+          <input id="searchInput" class="search-input" type="search" placeholder="Search (DIKW, IT vs IS, NPV, ERP, CIA)..." aria-label="Search flashcards" />
 
           <div class="chip-group" style="flex-wrap:wrap">
             <button type="button" id="focusModeBtn" class="btn btn-outline-primary">⚡ Focus mode</button>
@@ -876,7 +887,7 @@
 
     <footer class="site-footer">
       <span>Shortcuts: <code>F</code> focus · <code>Space</code> flip · <code>←/→</code> move · <code>G</code> got it · <code>R</code> reveal all · <code>D</code> dark mode · <code>/</code> search</span>
-      <span>Organized by PDF pages 14–17 (L5), 20–23 (L6) &amp; 28–31 (L8) · Progress auto-saved.</span>
+      <span>Organized by PDF pages 2–4 (L1), 14–17 (L5), 20–23 (L6) &amp; 28–31 (L8) · Progress auto-saved.</span>
     </footer>
   </div>
 
@@ -888,12 +899,136 @@
     const THEME_KEY = 'is217_l5_l6_theme_v1';
 
     const LEC_COLORS = {
+      1: { color: 'var(--l1)', soft: 'var(--l1-soft)', range: 'All L1 (2–4)' },
       5: { color: 'var(--l5)', soft: 'var(--l5-soft)', range: 'All L5 (14–17)' },
       6: { color: 'var(--l6)', soft: 'var(--l6-soft)', range: 'All L6 (20–23)' },
       8: { color: 'var(--l8)', soft: 'var(--l8-soft)', range: 'All L8 (28–31)' }
     };
 
     const PAGES = [
+      /* ================= LECTURE 1 (Pages 2–4) ================= */
+      {
+        lecture: 1,
+        page: 2,
+        pageTitle: "Systems, DIKW & Information Systems",
+        sections: [
+          {
+            title: "What is a system?",
+            cards: [
+              {
+                id: 56,
+                q: "Define a system and list its 4 core elements.",
+                a: "A set of interrelated components working together toward a common purpose, inside a <strong>boundary</strong> separating it from its environment.<br>Elements: <strong>Input</strong> (data, materials, resources) → <strong>Process</strong> (transformation) → <strong>Output</strong> (result for user) + <strong>Feedback</strong> (output measured to control the process)."
+              }
+            ]
+          },
+          {
+            title: "Data, information, knowledge, wisdom",
+            cards: [
+              {
+                id: 57,
+                q: "Data vs. Information — definitions, examples & processing operations?",
+                a: "<strong>Data:</strong> raw, unorganised facts with no context (e.g., <code>42, 78, 91, 55, 63</code>).<br><strong>Information:</strong> processed data given context for a purpose/decision (e.g., <code>class average = 65.8, two students at risk</code>).<br><strong>Processing:</strong> aggregating, classifying, sorting, calculating, summarising, visualising. Same data can produce different information for different people."
+              },
+              {
+                id: 58,
+                q: "Explain the 4 levels of the DIKW pyramid and how value/volume change upward.",
+                a: "<strong>Data</strong> (raw facts &amp; symbols) → <strong>Information</strong> (context: who, what, when, where?) → <strong>Knowledge</strong> (patterns &amp; experience: how does it work?) → <strong>Wisdom</strong> (judgement: what should we do?).<br>Going upward: <strong>value and context go UP, volume goes DOWN</strong>."
+              }
+            ]
+          },
+          {
+            title: "What is an information system?",
+            cards: [
+              {
+                id: 59,
+                q: "Define an Information System (IS) and its 4 core activities.",
+                a: "A set of interrelated components that <strong>collect</strong> (capture at source), <strong>process</strong> (transform &amp; compute), <strong>store</strong> (retain for retrieval), and <strong>distribute</strong> (deliver to the right person) information — to support decision making, coordination, control, analysis, and visualisation."
+              },
+              {
+                id: 60,
+                q: "IT vs. IS — what is the difference and the golden rule?",
+                a: "<strong>IT (Information Technology):</strong> hardware, software, networks — products bought from a vendor; cannot do anything alone (e.g., database server + SQL Server licence).<br><strong>IS (Information System):</strong> IT + <strong>people, process &amp; data</strong> — built, operated &amp; improved inside an organisation (e.g., university student-records system).<br><strong>Rule:</strong> <em>You can buy IT. You cannot buy an IS.</em>"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        lecture: 1,
+        page: 3,
+        pageTitle: "The Five Components & Automation Boundary",
+        sections: [
+          {
+            title: "The five components",
+            cards: [
+              {
+                id: 61,
+                q: "List the 5 components from easiest to hardest to change — which is the bridge & unique?",
+                a: "<strong>Hardware → Software → Data → Procedures → People</strong> (harder, slower &amp; costlier to change left to right).<br><strong>Data</strong> is the <strong>bridge</strong> between technology and human sides, and the <strong>only component unique</strong> to each organisation.<br><strong>People</strong> are hardest to change — so most system failures are <strong>human, not technical</strong>."
+              },
+              {
+                id: 62,
+                q: "Hardware & Software: key deployment models and 4 software sourcing options?",
+                a: "<strong>Hardware:</strong> input, processing, storage, output — on-premises, <strong>cloud (IaaS)</strong> (turns purchase into operating cost), edge/mobile, embedded/IoT.<br><strong>Software:</strong> system (OS, DBMS, drivers, containers) &amp; application (horizontal vs. vertical). <strong>Sourcing:</strong> off-the-shelf, off-the-shelf + config (ERP), custom build, and <strong>SaaS</strong> (subscription, no hardware)."
+              },
+              {
+                id: 63,
+                q: "Data formats, Procedures, and the 6th component (Networks)?",
+                a: "<strong>Data:</strong> structured (tables), semi-structured (JSON, XML, logs), unstructured (text, image, audio, video). Quality sets the ceiling for reports, analytics &amp; AI.<br><strong>Procedures:</strong> documented instructions (normal use, failure handling, change, training) — why the same software gives different results in two firms.<br><strong>6th component — Networks:</strong> LAN, WAN, Internet, intranet/extranet, cloud, mobile/IoT (also the <strong>main attack surface</strong> in Lecture 8)."
+              }
+            ]
+          },
+          {
+            title: "Automation boundary and scope",
+            cards: [
+              {
+                id: 64,
+                q: "Automation boundary: Human side vs. Computer side, and moving left vs. right?",
+                a: "<strong>Human side (People &amp; Procedures):</strong> flexible, handles exceptions &amp; judgement; slower, costlier, needs training.<br><strong>Computer side (Hardware, Software, Data):</strong> fast, consistent, cheap at scale; rigid.<br><strong>Moving right:</strong> more capability &amp; cost (<strong>AI pushes the boundary right</strong>). <strong>Moving left:</strong> more flexibility &amp; manual effort."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        lecture: 1,
+        page: 4,
+        pageTitle: "IS Scopes & Digital Context",
+        sections: [
+          {
+            title: "Four scopes of an IS",
+            cards: [
+              {
+                id: 65,
+                q: "Compare the 4 scopes of an IS and state the main obstacle at Enterprise scope.",
+                a: "<strong>Personal</strong> (1 user — spreadsheet) → <strong>Workgroup</strong> (1 department — clinic appointments/lab inventory) → <strong>Enterprise</strong> (whole organisation — ERP / student IS) → <strong>Inter-enterprise</strong> (multiple organisations — supply-chain portal / payment network).<br>Users, data volume &amp; change difficulty grow upward. Main Enterprise obstacle: <strong>conflicting department requirements</strong>."
+              }
+            ]
+          },
+          {
+            title: "Digital context",
+            cards: [
+              {
+                id: 66,
+                q: "Digitisation vs. Digitalisation vs. Digital transformation — which changes the business model?",
+                a: "<strong>Digitisation:</strong> convert analogue records to digital (scan paper files to PDF).<br><strong>Digitalisation:</strong> use digital tech to change how a process runs (online registration replaces paper form).<br><strong>Digital transformation:</strong> rethink the <strong>business model</strong> around digital capability — <em>the only level</em> that changes what the firm sells or how it delivers value."
+              }
+            ]
+          },
+          {
+            title: "Key takeaways, Lecture 1",
+            cards: [
+              {
+                id: 67,
+                q: "What are the 5 key takeaways of Lecture 1?",
+                a: "1) System = input, process, output + feedback inside a boundary · 2) Information = data with context; DIKW adds knowledge &amp; wisdom · 3) IS = IT + data, people &amp; procedures (buy IT, build IS) · 4) 5 components get harder to change from hardware to people · 5) Automation decides where to draw the boundary between computer and human sides."
+              }
+            ]
+          }
+        ]
+      },
+
       /* ================= LECTURE 5 (Pages 14–17) ================= */
       {
         lecture: 5,
