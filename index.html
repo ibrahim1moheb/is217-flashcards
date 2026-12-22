@@ -724,8 +724,8 @@
             cards: [
               {
                 id: 5,
-                q: "NileCare ordering portal: what are the cash flows and cumulative totals (Years 0–4)?",
-                a: "Investment: <strong>−600,000 EGP</strong>; Net benefit: <strong>+250,000 EGP/year</strong> for 4 years.<br>Cumulative (EGP): Yr 0 <code>−600,000</code> · Yr 1 <code>−350,000</code> · Yr 2 <code>−100,000</code> · Yr 3 <code>+150,000</code> · Yr 4 <code>+400,000</code>.<br>Payback crosses zero at <strong>2.4 years</strong>."
+                q: "Worked example: given a 600,000 EGP investment earning +250,000 EGP/year for 4 years, what are the cumulative cash flows (Yr 0–4)?",
+                a: "Yr 0: <code>−600,000</code> · Yr 1: <code>−350,000</code> · Yr 2: <code>−100,000</code> · Yr 3: <code>+150,000</code> · Yr 4: <code>+400,000</code>.<br>Cumulative cash crosses zero between Year 2 and Year 3 (<strong>payback = 2.4 years</strong>)."
               }
             ]
           }
@@ -737,27 +737,27 @@
         pageTitle: "Financial Methods & Cost-Benefit Analysis",
         sections: [
           {
-            title: "Four financial methods: formulas & NileCare results",
+            title: "Four financial methods: formulas & worked results",
             cards: [
               {
                 id: 6,
-                q: "Payback period: formula, NileCare result, and main weakness?",
-                a: "Formula: <code>Investment / annual net benefit</code> = <code>600,000 / 250,000</code> = <strong>2.4 years</strong>.<br>Strength: simple first filter (many firms reject over 3 yrs). Weakness: ignores benefits after payback and the <strong>time value of money</strong>."
+                q: "Payback period: formula, worked result, and main weakness?",
+                a: "Formula: <code>Investment / annual net benefit</code> (e.g., <code>600,000 / 250,000 = 2.4 years</code>).<br>Strength: simple first filter (many firms reject over 3 yrs). Weakness: ignores benefits after payback and the <strong>time value of money</strong>."
               },
               {
                 id: 7,
-                q: "ROI: formula, NileCare result, and main weakness?",
-                a: "Formula: <code>(Total benefits − total cost) / total cost × 100%</code> = <code>(1,000,000 − 600,000) / 600,000</code> = <strong>66.7%</strong> over 4 years.<br>Strength: easy to compare. Weakness: ignores <strong>when the money arrives</strong>."
+                q: "ROI: formula, worked result, and main weakness?",
+                a: "Formula: <code>(Total benefits − total cost) / total cost × 100%</code> (e.g., <code>(1,000,000 − 600,000) / 600,000 = 66.7%</code> over 4 years).<br>Strength: easy to compare. Weakness: ignores <strong>when the money arrives</strong>."
               },
               {
                 id: 8,
-                q: "NPV: formula, acceptance rule, and NileCare result at 20%?",
+                q: "NPV: formula, acceptance rule, and worked result at a 20% discount rate?",
                 a: "Formula: <code>Σ CF_t / (1 + r)^t − initial cost</code>. Accept if <strong>NPV &gt; 0</strong>.<br>At 20%, discount factors are <code>0.8333, 0.6944, 0.5787, 0.4823</code> → PVs: <code>208,333 + 173,611 + 144,676 + 120,563 = 647,184</code> → <strong>NPV = +47,184 EGP</strong>."
               },
               {
                 id: 9,
-                q: "IRR: definition, acceptance rule, and NileCare result?",
-                a: "The discount rate at which <strong>NPV = 0</strong>. Compare with the required return (hurdle rate).<br>NileCare IRR is about <strong>24%</strong> (&gt; 20% hurdle rate → <strong>accept</strong>)."
+                q: "IRR: definition, acceptance rule, and worked result?",
+                a: "The discount rate at which <strong>NPV = 0</strong>. Compare with the required return (hurdle rate).<br>In the worked example, IRR is about <strong>24%</strong> (&gt; 20% hurdle rate → <strong>accept</strong>)."
               }
             ]
           },
@@ -798,8 +798,8 @@
             cards: [
               {
                 id: 13,
-                q: "NileCare weighted scoring (out of 500): criteria weights and option totals?",
-                a: "Weights: Cost (30), Business fit (25), Ease of use (20), Vendor support (15), Scalability (10).<br>Totals: Off-the-shelf = <strong>345</strong> · <strong>Odoo ERP = 380 (winner)</strong> · Custom build = <strong>315</strong>.<br>Note: changing the weights may change the winner."
+                q: "Weighted scoring model: how does it work, and what are the 5 standard criteria weights?",
+                a: "Choose criteria and agree weights, score each option, multiply and sum, then discuss.<br>Example weights: Cost (30), Business fit (25), Ease of use (20), Vendor support (15), Scalability (10) — totals out of 500: Off-the-shelf <strong>345</strong> · <strong>Odoo ERP 380</strong> · Custom <strong>315</strong>. Changing weights can change the winner."
               },
               {
                 id: 14,
@@ -838,15 +838,15 @@
       {
         lecture: 5,
         page: 17,
-        pageTitle: "NileCare Business Case Summary",
+        pageTitle: "IS Business Case Checklist (Summary)",
         sections: [
           {
-            title: "NileCare: the business case on one slide",
+            title: "Building a strong IS business case",
             cards: [
               {
                 id: 19,
-                q: "Summarize NileCare's complete Lecture 5 business case.",
-                a: "<strong>Investment:</strong> 600,000 EGP (ordering portal + warehouse system).<br><strong>Financials:</strong> Payback <strong>2.4 yrs</strong> · ROI <strong>66.7%</strong> · NPV <strong>+47,184 EGP</strong> at 20% · IRR <strong>~24%</strong>.<br><strong>Choice:</strong> Odoo ERP wins weighted scoring (<strong>380/500</strong>).<br><strong>Intangibles:</strong> happier pharmacies, better data for managers.<br><strong>Rollout:</strong> pilot in one warehouse, early-adopter pharmacies first."
+                q: "What 5 elements belong in a complete IS investment business case?",
+                a: "<strong>1. Investment &amp; TCO</strong> (upfront + hidden costs) · <strong>2. Financial results</strong> (Payback, ROI, NPV, IRR + sensitivity test) · <strong>3. Multi-criteria choice</strong> (Weighted scoring / AHP) · <strong>4. Intangibles</strong> (satisfaction, better data) · <strong>5. Rollout plan</strong> (pilot first, early adopters, training &amp; champions)."
               }
             ]
           }
@@ -875,7 +875,7 @@
               {
                 id: 21,
                 q: "List the 4 main types of e-commerce with an example of each. Which is largest by value?",
-                a: "<strong>B2C</strong>: Business to consumer (Jumia) · <strong>B2B</strong>: Business to business (NileCare → pharmacies) · <strong>C2C</strong>: Consumer to consumer (Dubizzle) · <strong>G2C / G2B</strong>: Government to citizens/businesses (bills, licences).<br><strong>B2B</strong> is far larger in value than B2C."
+                a: "<strong>B2C</strong>: Business to consumer (Jumia) · <strong>B2B</strong>: Business to business (distributor → retailers/pharmacies) · <strong>C2C</strong>: Consumer to consumer (Dubizzle) · <strong>G2C / G2B</strong>: Government to citizens/businesses (bills, licences).<br><strong>B2B</strong> is far larger in value than B2C."
               },
               {
                 id: 22,
@@ -916,8 +916,8 @@
             cards: [
               {
                 id: 25,
-                q: "Compare Internet, Extranet, and Intranet (with NileCare examples).",
-                a: "<strong>Internet:</strong> anyone — public info &amp; commerce (NileCare public website).<br><strong>Extranet:</strong> selected outside partners (NileCare ordering portal for registered pharmacies).<br><strong>Intranet:</strong> employees only (staff procedures, HR forms). Both intranet &amp; extranet are <strong>restricted and authenticated</strong>."
+                q: "Compare Internet, Extranet, and Intranet (who can access each + examples).",
+                a: "<strong>Internet:</strong> anyone — public info &amp; commerce (company public website).<br><strong>Extranet:</strong> selected outside partners (ordering portal for registered suppliers/retailers).<br><strong>Intranet:</strong> employees only (staff procedures, HR forms). Both intranet &amp; extranet are <strong>restricted and authenticated</strong>."
               }
             ]
           },
@@ -983,7 +983,7 @@
       {
         lecture: 6,
         page: 23,
-        pageTitle: "Implementing ERP, Hershey Case & NileCare Plan",
+        pageTitle: "Implementing ERP, Hershey Case & Key Takeaways",
         sections: [
           {
             title: "Implementing an enterprise system",
@@ -1011,12 +1011,12 @@
             ]
           },
           {
-            title: "NileCare: e-business and ERP plan",
+            title: "Key takeaways, Lecture 6",
             cards: [
               {
                 id: 36,
-                q: "Summarize NileCare's Lecture 6 e-business and ERP plan.",
-                a: "<strong>Extranet:</strong> B2B ordering portal for registered pharmacies (order history &amp; credit).<br><strong>Payments:</strong> instant transfer &amp; wallets to reduce cash collection by drivers.<br><strong>ERP:</strong> Odoo modules (sales, inventory, purchasing, accounting). <strong>CRM:</strong> record every contact &amp; find top customers.<br><strong>Rollout:</strong> pilot in one warehouse <strong>outside peak season</strong> (remember Hershey)."
+                q: "What are the main reasons enterprise system (ERP) projects fail?",
+                a: "Primarily through <strong>poor planning</strong>, <strong>insufficient testing</strong> (especially with real volumes), <strong>poor change management</strong> (changing how people work is hardest), and going live during peak seasons."
               }
             ]
           }
